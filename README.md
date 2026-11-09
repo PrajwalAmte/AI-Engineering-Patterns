@@ -1,15 +1,15 @@
 # AI Engineering Patterns
 
-**37 production patterns for LLM systems. Every one ships with code you can run and tests that pass.**
+**42 production patterns for LLM systems. Every one ships with code you can run and tests that pass.**
 
-Most writing about LLM architecture stops at the diagram. This library doesn't. Each pattern (circuit breakers, semantic caching, guardrails, LLM-as-judge, agent loop termination and 32 more) comes with a small, dependency-free Python reference implementation and a test suite that runs offline in CI. The code on the website is copied from those files automatically, so what you read is what was tested.
+Most writing about LLM architecture stops at the diagram. This library doesn't. Each pattern (circuit breakers, semantic caching, guardrails, LLM-as-judge, agent loop termination and 37 more) comes with a small, dependency-free Python reference implementation and a test suite that runs offline in CI. The code on the website is copied from those files automatically, so what you read is what was tested.
 
 [**Browse the patterns →**](https://prajwalamte.github.io/AI-Engineering-Patterns/) · [Decision guide](https://prajwalamte.github.io/AI-Engineering-Patterns/guides/decision-guide/) · [Pattern graph](https://prajwalamte.github.io/AI-Engineering-Patterns/graph/)
 
 ```bash
 git clone https://github.com/PrajwalAmte/AI-Engineering-Patterns
 cd AI-Engineering-Patterns/examples && pip install pytest && pytest
-# 200 passed: no API keys, no network, no dependencies
+# 235 passed: no API keys, no network, no dependencies
 ```
 
 ## Why another patterns list?
@@ -26,14 +26,14 @@ Each pattern page also says **when not to use it** and **how it fails even when 
 
 | Pillar | Patterns |
 |---|---|
-| **Inference & Serving** | LLM Gateway · Model Router · Semantic Caching · Multi-Agent Orchestration |
-| **Retrieval & Memory** | Hybrid Search · Retrieval Freshness Watermark · Retrieval Quality Gate · Sliding Context Window · Grounding Verifier |
+| **Inference & Serving** | LLM Gateway · Model Router · Semantic Caching · Multi-Agent Orchestration · Quota-Aware Model Pool |
+| **Retrieval & Memory** | Hybrid Search · Retrieval Freshness Watermark · Retrieval Quality Gate · Sliding Context Window · Grounding Verifier · Intent-Only Retrieval |
 | **Data** | Data Contract · Semantic Deduplication |
 | **Reliability** | Circuit Breaker · Request Hedging · Uncertainty-Triggered Retry |
-| **Observability & Evaluation** | Span-Level Tracing · LLM-as-Judge · Embedding Drift Detector · Prompt Mutation Testing · Shadow Model Evaluation |
-| **Security & Trust** | Input Sanitization · Tool Output Firewall · Guardrails |
+| **Observability & Evaluation** | Span-Level Tracing · LLM-as-Judge · Embedding Drift Detector · Prompt Mutation Testing · Shadow Model Evaluation · Frozen Evaluation Set |
+| **Security & Trust** | Input Sanitization · Tool Output Firewall · Guardrails · Closed-Vocabulary Output |
 | **Cost & Efficiency** | Token Budget · Cascading Context Assembly · Context Compaction · Effort Scaling |
-| **Governance** | Human-in-the-Loop · Prompt Canary Deployment · Model Card |
+| **Governance** | Human-in-the-Loop · Prompt Canary Deployment · Model Card · Reversible Auto-Decision |
 | **Graph** | GraphRAG · Entity Resolution Graph · Graph of Thoughts |
 | **Loop Engineering** | Loop Termination · No-Progress Detection · Maker–Verifier Split · Reflexion Loop · Semantic Rollback |
 

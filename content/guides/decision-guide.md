@@ -3,7 +3,7 @@ title: Decision Guide
 description: Start from the problem you have today and find the two or three patterns worth reading first.
 ---
 
-Nobody needs all 37 patterns. Find the problem that sounds most like yours below, read the patterns it points to, and run their examples. Each one is a single `pytest` command.
+Nobody needs all 42 patterns. Find the problem that sounds most like yours below, read the patterns it points to, and run their examples. Each one is a single `pytest` command.
 
 ## "Our LLM bill is too high"
 
@@ -14,6 +14,7 @@ Measure before you optimize. Put an [LLM Gateway](../patterns/inference-and-serv
 - **Every request sends maximum context** → [Cascading Context Assembly](../patterns/cost-and-efficiency/cascading-context-assembly.md), then [Token Budget](../patterns/cost-and-efficiency/token-budget.md)
 - **Agents use 40 tool calls on simple questions** → [Effort Scaling](../patterns/cost-and-efficiency/effort-scaling.md)
 - **Long agent sessions get slower and pricier with every step** → [Context Compaction](../patterns/cost-and-efficiency/context-compaction.md)
+- **You live on free tiers or hard caps, and one 429 takes a feature down** → [Quota-Aware Model Pool](../patterns/inference-and-serving/quota-aware-model-pool.md)
 
 ## "The provider had a bad day and so did we"
 
@@ -30,11 +31,13 @@ Work through these in order. Each one fixes a different layer.
 3. **Old versions of documents win** → [Retrieval Freshness Watermark](../patterns/retrieval-and-memory/retrieval-freshness-watermark.md)
 4. **The top-5 results all say the same thing** → [Semantic Deduplication](../patterns/data-patterns/semantic-deduplication.md)
 5. **Good context, but the answer adds details that aren't in it** → [Grounding Verifier](../patterns/retrieval-and-memory/grounding-verifier.md)
-6. **The question is about relationships** ("who owns what depends on X") → [GraphRAG](../patterns/graph-patterns/graph-rag.md), with [Entity Resolution Graph](../patterns/graph-patterns/entity-resolution-graph.md) to keep the graph clean
-7. **Upstream data keeps changing shape under you** → [Data Contract](../patterns/data-patterns/data-contract.md)
+6. **Users search a structured catalogue, and an invented result is worse than none** → [Intent-Only Retrieval](../patterns/retrieval-and-memory/intent-only-retrieval.md)
+7. **The question is about relationships** ("who owns what depends on X") → [GraphRAG](../patterns/graph-patterns/graph-rag.md), with [Entity Resolution Graph](../patterns/graph-patterns/entity-resolution-graph.md) to keep the graph clean
+8. **Upstream data keeps changing shape under you** → [Data Contract](../patterns/data-patterns/data-contract.md)
 
 ## "We changed a prompt and something broke"
 
+- **Before trusting any score:** [Frozen Evaluation Set](../patterns/observability-and-evaluation/frozen-evaluation-set.md), so the number you quote wasn't tuned against.
 - **Before merging:** [Prompt Mutation Testing](../patterns/observability-and-evaluation/prompt-mutation-testing.md) checks robustness, and [LLM-as-Judge](../patterns/observability-and-evaluation/llm-as-judge.md) runs the regression suite.
 - **Before users see it:** [Shadow Model Evaluation](../patterns/observability-and-evaluation/shadow-model-evaluation.md) runs it on real traffic with zero exposure.
 - **While rolling out:** [Prompt Canary Deployment](../patterns/governance/prompt-canary-deployment.md) uses staged rollout with automatic rollback.
@@ -69,6 +72,8 @@ When agents start doing real work unattended:
 - **Prompt injection, PII in prompts** → [Input Sanitization](../patterns/security-and-trust/input-sanitization.md). Read its honest limits, then [Guardrails](../patterns/security-and-trust/guardrails.md).
 - **"What is this system for, and how was it tested?"** → [Model Card](../patterns/governance/model-card.md)
 - **"Who approved that action?"** → [Human-in-the-Loop](../patterns/governance/human-in-the-loop.md)
+- **Too many decisions for a person to review, too risky to automate blindly** → [Reversible Auto-Decision](../patterns/governance/reversible-auto-decision.md)
+- **Model output feeds code (filters, routing, database fields)** → [Closed-Vocabulary Output](../patterns/security-and-trust/closed-vocabulary-output.md)
 
 ## "Long conversations go off the rails"
 

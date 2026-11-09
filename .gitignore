@@ -7,3 +7,6 @@ dist/
 
 # Agent customization files
 .github/agents/
+
+# Claude customization
+.claude/
