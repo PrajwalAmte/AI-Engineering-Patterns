@@ -8,6 +8,7 @@ related:
   - Reflexion Loop
   - LLM-as-Judge
   - Human-in-the-Loop
+  - Execution-Verified Rewrite
 example: examples/loop_engineering/maker_verifier_split.py
 contributors: ["@PrajwalAmte"]
 last_updated: "2026-11"

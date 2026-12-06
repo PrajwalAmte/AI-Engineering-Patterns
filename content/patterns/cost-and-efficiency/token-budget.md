@@ -8,6 +8,7 @@ related:
   - Cascading Context Assembly
   - Retrieval Quality Gate
   - LLM Gateway
+  - Prompt Prefix Caching
 example: examples/cost_and_efficiency/token_budget.py
 contributors: ["@PrajwalAmte"]
 last_updated: "2026-11"

@@ -8,6 +8,7 @@ related:
   - No-Progress Detection
   - Maker–Verifier Split
   - Circuit Breaker for LLMs
+  - Idempotent Tool Calls
 example: examples/loop_engineering/semantic_rollback.py
 contributors: ["@PrajwalAmte"]
 last_updated: "2026-11"

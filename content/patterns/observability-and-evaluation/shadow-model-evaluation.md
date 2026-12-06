@@ -8,6 +8,7 @@ related:
   - Prompt Canary Deployment
   - LLM Gateway
   - Model Router
+  - Provider Behavior Probes
 example: examples/observability_and_evaluation/shadow_model_evaluation.py
 contributors: ["@PrajwalAmte"]
 last_updated: "2026-11"

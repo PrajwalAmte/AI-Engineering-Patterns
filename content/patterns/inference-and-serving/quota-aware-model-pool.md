@@ -8,6 +8,7 @@ related:
   - LLM Gateway
   - Token Budget
   - Circuit Breaker for LLMs
+  - Batch Inference
 example: examples/inference_and_serving/quota_aware_model_pool.py
 contributors: ["@PrajwalAmte"]
 last_updated: "2026-11"

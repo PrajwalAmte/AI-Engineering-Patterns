@@ -8,6 +8,7 @@ related:
   - Model Router
   - Retrieval Freshness Watermark
   - Context Compaction
+  - Prompt Prefix Caching
 example: examples/inference_and_serving/semantic_caching.py
 contributors: ["@PrajwalAmte"]
 last_updated: "2026-11"

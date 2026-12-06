@@ -8,6 +8,7 @@ related:
   - Hybrid Search
   - LLM-as-Judge
   - Retrieval Freshness Watermark
+  - Extract–Explain Split
 example: examples/retrieval_and_memory/grounding_verifier.py
 contributors: ["@PrajwalAmte"]
 last_updated: "2026-11"

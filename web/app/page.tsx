@@ -7,7 +7,7 @@ import { REPO_URL } from '@/lib/site'
 const PROBLEMS: { problem: string; slugs: string[] }[] = [
   {
     problem: 'Our LLM bill is too high',
-    slugs: ['inference-and-serving/semantic-caching', 'inference-and-serving/model-router', 'cost-and-efficiency/effort-scaling'],
+    slugs: ['cost-and-efficiency/prompt-prefix-caching', 'inference-and-serving/semantic-caching', 'inference-and-serving/model-router'],
   },
   {
     problem: 'The RAG answers are wrong',

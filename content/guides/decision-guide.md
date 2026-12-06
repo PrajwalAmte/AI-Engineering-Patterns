@@ -3,7 +3,7 @@ title: Decision Guide
 description: Start from the problem you have today and find the two or three patterns worth reading first.
 ---
 
-Nobody needs all 42 patterns. Find the problem that sounds most like yours below, read the patterns it points to, and run their examples. Each one is a single `pytest` command.
+Nobody needs all 50 patterns. Find the problem that sounds most like yours below, read the patterns it points to, and run their examples. Each one is a single `pytest` command.
 
 ## "Our LLM bill is too high"
 
@@ -13,6 +13,8 @@ Measure before you optimize. Put an [LLM Gateway](../patterns/inference-and-serv
 - **Everything goes to the flagship model** → [Model Router](../patterns/inference-and-serving/model-router.md)
 - **Every request sends maximum context** → [Cascading Context Assembly](../patterns/cost-and-efficiency/cascading-context-assembly.md), then [Token Budget](../patterns/cost-and-efficiency/token-budget.md)
 - **Agents use 40 tool calls on simple questions** → [Effort Scaling](../patterns/cost-and-efficiency/effort-scaling.md)
+- **Every request resends the same long system prompt, tools or conversation** → [Prompt Prefix Caching](../patterns/cost-and-efficiency/prompt-prefix-caching.md). Usually the biggest single saving, and free to try.
+- **Offline jobs (classification, backfills, eval runs) go through the live API** → [Batch Inference](../patterns/inference-and-serving/batch-inference.md)
 - **Long agent sessions get slower and pricier with every step** → [Context Compaction](../patterns/cost-and-efficiency/context-compaction.md)
 - **You live on free tiers or hard caps, and one 429 takes a feature down** → [Quota-Aware Model Pool](../patterns/inference-and-serving/quota-aware-model-pool.md)
 
@@ -30,7 +32,7 @@ Work through these in order. Each one fixes a different layer.
 2. **Irrelevant chunks get in, or the bot answers when it should say "I don't know"** → [Retrieval Quality Gate](../patterns/retrieval-and-memory/retrieval-quality-gate.md)
 3. **Old versions of documents win** → [Retrieval Freshness Watermark](../patterns/retrieval-and-memory/retrieval-freshness-watermark.md)
 4. **The top-5 results all say the same thing** → [Semantic Deduplication](../patterns/data-patterns/semantic-deduplication.md)
-5. **Good context, but the answer adds details that aren't in it** → [Grounding Verifier](../patterns/retrieval-and-memory/grounding-verifier.md)
+5. **Good context, but the answer adds details that aren't in it** → [Grounding Verifier](../patterns/retrieval-and-memory/grounding-verifier.md). If the facts can be read by code (numbers, names, statuses), go further with the [Extract–Explain Split](../patterns/security-and-trust/extract-explain-split.md) so the model never produces them.
 6. **Users search a structured catalogue, and an invented result is worse than none** → [Intent-Only Retrieval](../patterns/retrieval-and-memory/intent-only-retrieval.md)
 7. **The question is about relationships** ("who owns what depends on X") → [GraphRAG](../patterns/graph-patterns/graph-rag.md), with [Entity Resolution Graph](../patterns/graph-patterns/entity-resolution-graph.md) to keep the graph clean
 8. **Upstream data keeps changing shape under you** → [Data Contract](../patterns/data-patterns/data-contract.md)
@@ -44,6 +46,7 @@ Work through these in order. Each one fixes a different layer.
 
 ## "We can't see what's going on"
 
+- **Something broke and nobody knows if it's our deploy or the provider** → [Provider Behavior Probes](../patterns/observability-and-evaluation/provider-behavior-probes.md)
 - **Why was this request slow, expensive or wrong?** → [Span-Level Tracing](../patterns/observability-and-evaluation/span-level-tracing.md)
 - **Is retrieval quietly getting worse?** → [Embedding Drift Detector](../patterns/observability-and-evaluation/embedding-drift-detector.md)
 - **Is quality going up or down this week?** → [LLM-as-Judge](../patterns/observability-and-evaluation/llm-as-judge.md) on sampled traffic
@@ -64,6 +67,9 @@ When agents start doing real work unattended:
 - **They say "done" when they aren't** → [Maker–Verifier Split](../patterns/loop-engineering/maker-verifier-split.md)
 - **They repeat the same mistake** → [Reflexion Loop](../patterns/loop-engineering/reflexion-loop.md), plus [No-Progress Detection](../patterns/loop-engineering/no-progress-detection.md)
 - **They fail at step 7 of 10 and start over** → [Semantic Rollback](../patterns/loop-engineering/semantic-rollback.md)
+- **A retry or a replay sends the email, or charges the card, twice** → [Idempotent Tool Calls](../patterns/reliability/idempotent-tool-calls.md)
+- **Long jobs get lost when a worker dies, or run twice** → [Durable LLM Job Queue](../patterns/reliability/durable-llm-job-queue.md)
+- **You want the model to optimize code or queries without breaking them** → [Execution-Verified Rewrite](../patterns/loop-engineering/execution-verified-rewrite.md)
 - **One agent's context isn't enough for the task** → [Multi-Agent Orchestration](../patterns/inference-and-serving/multi-agent-orchestration.md) (read its "When NOT to use it" first)
 - **Partial answers from different attempts could be combined** → [Graph of Thoughts](../patterns/graph-patterns/graph-of-thoughts.md)
 
@@ -73,6 +79,7 @@ When agents start doing real work unattended:
 - **"What is this system for, and how was it tested?"** → [Model Card](../patterns/governance/model-card.md)
 - **"Who approved that action?"** → [Human-in-the-Loop](../patterns/governance/human-in-the-loop.md)
 - **Too many decisions for a person to review, too risky to automate blindly** → [Reversible Auto-Decision](../patterns/governance/reversible-auto-decision.md)
+- **The model fills forms or records that a person owns** → [Suggest–Edit–Commit](../patterns/governance/suggest-edit-commit.md): an editable draft, and every correction becomes a quality metric
 - **Model output feeds code (filters, routing, database fields)** → [Closed-Vocabulary Output](../patterns/security-and-trust/closed-vocabulary-output.md)
 
 ## "Long conversations go off the rails"

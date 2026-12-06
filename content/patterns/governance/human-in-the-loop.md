@@ -8,6 +8,7 @@ related:
   - Tool Output Firewall
   - Model Card
   - Effort Scaling
+  - Suggest–Edit–Commit
 example: examples/governance/human_in_the_loop.py
 contributors: ["@PrajwalAmte"]
 last_updated: "2026-11"
