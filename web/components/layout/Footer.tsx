@@ -20,7 +20,7 @@ export function Footer() {
         <div className="flex flex-col gap-2 text-gray-500 dark:text-gray-400">
           <a href={REPO_URL} target="_blank" rel="noopener noreferrer" className="hover:text-gray-900 dark:hover:text-gray-100">GitHub</a>
           <a href={`${REPO_URL}/tree/main/examples`} target="_blank" rel="noopener noreferrer" className="hover:text-gray-900 dark:hover:text-gray-100">Example code</a>
-          <a href={`${REPO_URL}/blob/main/CONTRIBUTING.md`} target="_blank" rel="noopener noreferrer" className="hover:text-gray-900 dark:hover:text-gray-100">Contribute</a>
+          <Link href="/contribute" className="hover:text-gray-900 dark:hover:text-gray-100">Contribute</Link>
           <a href={`${REPO_URL}/issues/new/choose`} target="_blank" rel="noopener noreferrer" className="hover:text-gray-900 dark:hover:text-gray-100">Report an issue</a>
         </div>
       </div>

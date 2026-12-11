@@ -9,6 +9,7 @@ const LINKS = [
   { href: '/case-studies', label: 'Case studies' },
   { href: '/graph', label: 'Graph' },
   { href: '/guides', label: 'Guides' },
+  { href: '/contribute', label: 'Contribute' },
 ]
 
 const linkClass =

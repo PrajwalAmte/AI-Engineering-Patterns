@@ -1,6 +1,7 @@
 import { execSync } from 'node:child_process'
 import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
+import { checkPattern } from '../web/lib/pattern-checks.mjs'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const APP = resolve(ROOT, 'web')
@@ -32,7 +33,7 @@ const normalize = (s) =>
   s.toLowerCase().replace(/[–—]/g, '-').replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, ' ').trim()
 const titles = new Map(patterns.map((p) => [normalize(p.title), p]))
 
-const routes = new Set(['/', '/patterns/', '/guides/', '/case-studies/', '/graph/'])
+const routes = new Set(['/', '/patterns/', '/guides/', '/case-studies/', '/graph/', '/contribute/'])
 for (const p of patterns) routes.add(`/patterns/${p.slug}/`)
 for (const g of guides) routes.add(`/guides/${g.slug}/`)
 for (const c of caseStudies) routes.add(`/case-studies/${c.slug}/`)
@@ -61,8 +62,20 @@ for (const p of patterns) {
     if (!titles.has(normalize(name))) fail(`${p.slug}: related "${name}" matches no pattern title`)
   }
 
-  if (!p.example) fail(`${p.slug}: missing "example" (path to a runnable, tested example)`)
-  else if (!existsSync(resolve(ROOT, p.example))) fail(`${p.slug}: example ${p.example} does not exist`)
+  // Proposed patterns may arrive as a page only (e.g. from /contribute); everything else needs code.
+  if (!p.example) {
+    if (p.status !== 'proposed') fail(`${p.slug}: missing "example" (path to a runnable, tested example)`)
+  } else if (!existsSync(resolve(ROOT, p.example))) fail(`${p.slug}: example ${p.example} does not exist`)
+  else if (!existsSync(resolve(ROOT, p.example.replace(/\/([^/]+)\.py$/, '/test_$1.py'))))
+    fail(`${p.slug}: example ${p.example} has no test_ file next to it`)
+
+  // The same content checks the /contribute page runs in the browser.
+  const source = readFileSync(resolve(ROOT, 'content/patterns', `${p.slug}.md`), 'utf-8')
+  const report = checkPattern(source, { existingTitles: patterns.map((q) => q.title), selfTitle: p.title })
+  for (const c of report.checks.filter((c) => !c.ok)) {
+    if (c.level === 'error') fail(`${p.slug}: ${c.label}. ${c.detail ?? ''}`)
+    else console.warn(`WARN ${p.slug}: ${c.label}. ${c.detail ?? ''}`)
+  }
 
   checkLinks(p.slug, p.body)
   if (errors === before) console.log(`PASS ${p.slug}`)

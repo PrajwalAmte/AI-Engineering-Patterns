@@ -10,6 +10,15 @@ Thank you for contributing. This project exists because of community participati
 2. Fill in: pattern name, which pillar it belongs to, and a brief description of the problem it solves.
 3. A maintainer will triage and label it.
 
+### Submit a Pattern from the Website (no code needed)
+
+1. Open the [Contribute page](https://prajwalamte.github.io/AI-Engineering-Patterns/contribute/).
+2. Enter your GitHub username, then start from the template or upload your own `.md` file.
+3. Fix anything the checks mark red. They are the same checks CI runs (`web/lib/pattern-checks.mjs`).
+4. Choose **Send to GitHub as a pull request**. GitHub forks the repo and opens the PR from your account.
+
+Pages sent this way may have no example, but only with `status: proposed`; they show a "Community proposal" note until someone adds a tested example. You are credited through the `contributors` field, which is shown as the page's author.
+
 ### Write a Pattern
 
 1. Fork the repository and create a branch from `main`.

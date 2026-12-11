@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/guides/`, priority: 0.8, changeFrequency: 'monthly' },
     { url: `${BASE}/case-studies/`, priority: 0.7, changeFrequency: 'monthly' },
     { url: `${BASE}/graph/`, priority: 0.6, changeFrequency: 'monthly' },
+    { url: `${BASE}/contribute/`, priority: 0.5, changeFrequency: 'monthly' },
   ]
 
   const patternRoutes: MetadataRoute.Sitemap = patterns.map((p) => ({

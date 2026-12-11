@@ -73,6 +73,7 @@ export default async function PatternPage({ params }: Props) {
           tags={pattern.tags}
           lastUpdated={pattern.last_updated}
           example={pattern.example}
+          contributors={pattern.contributors}
         />
         <ArticleBody html={pattern.body} />
         {pattern.related && pattern.related.length > 0 && <RelatedPatterns related={pattern.related} />}
