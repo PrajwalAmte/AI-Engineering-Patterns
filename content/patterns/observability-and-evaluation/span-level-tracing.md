@@ -33,6 +33,8 @@ This becomes painful as soon as a request involves more than one model call or a
 
 ## Example Scenario
 
+*Illustrative scenario: the team, product and details are made up.*
+
 A real-estate portal's assistant answers questions about listings using search, a reranker, a model call and a guardrail check.
 
 **Without the pattern.** An agent complains that the assistant took 12 seconds to say a flat has no parking when the listing clearly mentions a garage. The logs show one line: the request, its duration and the answer. The engineer reruns the question locally; it answers correctly in four seconds. The issue is closed as "couldn't reproduce". That month's model bill is also higher than expected, and nobody can say which feature drove it.

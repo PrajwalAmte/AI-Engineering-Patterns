@@ -35,6 +35,8 @@ This matters once an agent serves a mixed workload, which is almost always the c
 
 ## Example Scenario
 
+*Illustrative scenario: the team, product and details are made up.*
+
 A consulting firm's internal research agent answers staff questions using the intranet, past project files and the web.
 
 **Without the pattern.** An analyst asks "who is the partner for the retail practice?". The agent runs a dozen searches, spawns three sub-agents to check different sources and writes a page about the practice's history. It takes two minutes and costs as much as a real research task. The same afternoon, someone asks for an overview of European battery-recycling regulation, and the agent stops after three searches with a thin paragraph.

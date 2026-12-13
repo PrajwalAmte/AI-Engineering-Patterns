@@ -34,6 +34,8 @@ The naive fix, caching on loose similarity, has its own cost. "Can I return shoe
 
 ## Example Scenario
 
+*Illustrative scenario: the team, product and details are made up.*
+
 An online clothing store runs a support assistant. During a sale weekend, a large share of questions are some version of "how do returns work?"
 
 **Without the pattern.** Each rephrasing calls the model with the full returns policy in context. Latency climbs as the provider gets busy, and the assistant starts timing out at peak hour. The team adds an exact-match cache, but almost nothing hits it, because customers never phrase things the same way twice.

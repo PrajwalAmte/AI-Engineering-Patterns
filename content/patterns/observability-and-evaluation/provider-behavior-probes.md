@@ -33,6 +33,8 @@ Any team that depends on a hosted model through an alias, or on specific behavio
 
 ## Example Scenario
 
+*Illustrative scenario: the team, product and details are made up.*
+
 An e-commerce company uses a hosted model to turn supplier spreadsheets into product listings, using tool calls that must match a strict schema.
 
 **Without the pattern.** On a Thursday, listings start failing validation. The team's first assumption is their own deploy from Wednesday, so they spend two hours bisecting and rolling it back. Nothing changes. Eventually someone notices that tool calls now omit an optional `variant_group` field the pipeline quietly relied on. The provider's alias had moved to a new snapshot the night before. The changelog mentions it two days later.

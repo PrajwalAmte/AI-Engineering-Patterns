@@ -37,6 +37,8 @@ This becomes urgent the moment an agent gets its first tool that sends, charges,
 
 ## Example Scenario
 
+*Illustrative scenario: the team, product and details are made up.*
+
 An airline's customer-service agent can look up bookings, issue refunds and send confirmation emails.
 
 **Without the pattern.** A customer asks for a refund on a cancelled flight. The agent calls `issue_refund`. The payment provider processes it, but the response is slow and the tool call times out. The model sees an error and calls `issue_refund` again, which succeeds. Then the worker is restarted by a deploy, the run replays from its last checkpoint, and the confirmation email goes out a second time. The customer receives two refunds and two emails; finance spends a week reclaiming the duplicate.

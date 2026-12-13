@@ -38,6 +38,8 @@ This affects any agent that runs for more than a handful of steps: coding agents
 
 ## Example Scenario
 
+*Illustrative scenario: the team, product and details are made up.*
+
 A team uses an internal coding agent to fix flaky tests. A developer asks it to fix one in the payments module, adding: "don't change any public function signatures".
 
 **Without the pattern.** The agent reads a dozen files, runs the test suite several times and greps for usages. Its context fills with test output and file contents. Near the window limit, the framework summarizes everything into a paragraph. The summary keeps "fixing a flaky payments test" but drops the constraint. The agent then changes a public function's signature to make the test pass, and the developer catches it in review an hour later.

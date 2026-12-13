@@ -33,6 +33,8 @@ This problem shows up as soon as a team uses a smaller model to save cost or lat
 
 ## Example Scenario
 
+*Illustrative scenario: the team, product and details are made up.*
+
 An insurance company extracts structured details from claim emails: policy number, incident date, claim type and estimated amount. A small, fast model handles the volume.
 
 **Without the pattern.** Most emails are routine and extracted well. A customer writes a long, rambling email about a burst pipe with two possible dates. The model returns JSON with `incident_date` empty and `claim_type` as "possibly water damage or flood". The call succeeded, so the record goes into the claims system as-is. A handler later finds a claim with no date and the wrong category, and has to read the email from scratch.

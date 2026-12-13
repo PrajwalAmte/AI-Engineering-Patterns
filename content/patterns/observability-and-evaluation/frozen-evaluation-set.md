@@ -31,6 +31,8 @@ The cost arrives in production. The model that scored best on a reused set is no
 
 ## Example Scenario
 
+*Illustrative scenario: the team, product and details are made up.*
+
 A fintech team builds a classifier that flags suspicious transactions for review, and keeps 400 labelled cases as a test set.
 
 **Without the pattern.** Every week someone looks at the misclassified cases and adjusts a rule or the prompt to catch them. Twice, a borderline label is changed after discussion, both times in the model's favour. The threshold moves from 0.7 to 0.62 "to balance precision and recall". Six months in, the test score has climbed steadily, and the team reports it to the risk committee. In production, the share of genuinely suspicious transactions caught is noticeably lower than the test score said, and nobody can say how much of the gain was real.

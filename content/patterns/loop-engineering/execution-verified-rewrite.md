@@ -33,6 +33,8 @@ This shows up for data teams with slow reports, engineers working through perfor
 
 ## Example Scenario
 
+*Illustrative scenario: the team, product and details are made up.*
+
 An analytics team has a nightly revenue-by-customer query that takes eight minutes. They ask a model to make it faster.
 
 **Without the pattern.** The model rewrites a correlated subquery as an inner join and says the result is equivalent. It runs in two minutes. An engineer glances at it, times it once, and ships it. Three weeks later, finance notices the customer count in the report has dropped: customers with no orders this month disappeared, because the inner join drops them. Several board-pack charts have to be redone.
@@ -215,4 +217,5 @@ def history_for_prompt(attempts: list[Attempt]) -> str:
 ## Further Reading
 
 - [Mathematical discoveries from program search with large language models (FunSearch)](https://www.nature.com/articles/s41586-023-06924-6), Romera-Paredes et al., Nature, 2023
+- [AlphaEvolve: A coding agent for scientific and algorithmic discovery](https://arxiv.org/abs/2506.13131), Novikov et al., 2025. An LLM proposes code changes and automated evaluators score every candidate, applied to production infrastructure as well as research problems.
 - *Differential Testing for Software*, William McKeeman, Digital Technical Journal, 1998. The idea of checking one implementation against another by running both.

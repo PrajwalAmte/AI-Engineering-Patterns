@@ -33,6 +33,8 @@ This applies to any feature where a model fills in a record that a person owns: 
 
 ## Example Scenario
 
+*Illustrative scenario: the team, product and details are made up.*
+
 A fitness app lets users photograph a meal and logs the foods, portions and calories.
 
 **Without the pattern.** Early versions save the model's estimate straight to the food diary. A photo of a pasta dish is logged as a small portion at 450 calories; the user ate twice that, and their weekly totals are now off. Users who notice stop trusting the feature; users who don't notice get wrong numbers. The team has no idea how accurate the feature is, because nobody records what users would have changed.

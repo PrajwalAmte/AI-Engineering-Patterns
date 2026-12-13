@@ -38,6 +38,8 @@ Any product with long conversations runs into this: support chats, coaching and 
 
 ## Example Scenario
 
+*Illustrative scenario: the team, product and details are made up.*
+
 A meal-planning assistant helps users build a week of dinners over a long chat. Early on, a user writes "I'm allergic to peanuts, and I cook for two".
 
 **Without the pattern.** The app keeps the last 20 turns. Thirty turns later, after a long discussion of budgets and shopping lists, the allergy has dropped out of the window. The user asks for a quick Thai dinner and gets a satay recipe. A later version summarizes everything instead; the summary says "user has dietary preferences, cooks for a small household", and the next answer is again a peanut dish.

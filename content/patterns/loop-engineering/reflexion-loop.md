@@ -37,6 +37,8 @@ This applies to any task with a clear pass or fail check where first attempts of
 
 ## Example Scenario
 
+*Illustrative scenario: the team, product and details are made up.*
+
 A data platform lets analysts describe a transformation in plain English, and an agent writes the SQL, checked against a few expected output rows.
 
 **Without the pattern.** An analyst asks for "monthly active users, counting a user once per month even if they log in from several devices". The agent's first query counts devices. The test fails, the loop says "try again", and the second query counts devices with different aliases. The third does the same. After five attempts the loop gives up with no explanation, and the analyst writes the query themselves.

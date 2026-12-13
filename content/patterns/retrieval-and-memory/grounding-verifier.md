@@ -38,6 +38,8 @@ In legal, medical, financial or policy answers, one invented sentence ruins an o
 
 ## Example Scenario
 
+*Illustrative scenario: the team, product and details are made up.*
+
 A SaaS company's sales assistant answers questions from prospects using the pricing page, the plan comparison table and the security FAQ.
 
 **Without the pattern.** A prospect asks what the Team plan includes. The assistant retrieves the right pricing chunk and answers well, except that it says the plan costs $59 per seat (the page says $49) and adds "a dedicated account manager", which only Enterprise has. Both sentences carry a citation to the pricing page. The prospect screenshots the answer and asks sales to honour the account manager. Nobody on the team knew the assistant said it until then.

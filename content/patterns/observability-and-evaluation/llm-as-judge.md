@@ -33,6 +33,8 @@ Teams usually reach for a judge once they change prompts or models often enough 
 
 ## Example Scenario
 
+*Illustrative scenario: the team, product and details are made up.*
+
 A recipe app's assistant suggests substitutions and answers cooking questions. The team wants to switch to a newer model and needs to know whether answers get better or worse.
 
 **Without the pattern.** An engineer asks a judge model "which answer is better?" for 300 pairs, always showing the current model's answer first. The new model wins narrowly, and it is shipped. Users then complain that answers have become long and padded. Looking back, the judge preferred longer answers, and its first-position bias made the comparison closer than it was. Nobody had checked the judge against a human.

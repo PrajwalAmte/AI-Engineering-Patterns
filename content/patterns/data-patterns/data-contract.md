@@ -37,6 +37,8 @@ This happens wherever an AI system consumes data owned by another team, which is
 
 ## Example Scenario
 
+*Illustrative scenario: the team, product and details are made up.*
+
 A logistics company's assistant answers "where is my parcel?" using a shipment-events feed owned by the operations data team.
 
 **Without the pattern.** Operations replaces the status value `out_for_delivery` with `with_courier` to match a new carrier's terms. Nobody tells the AI team. The assistant's logic only recognises the old value, so every parcel with the new status is described as "in transit at the depot". Customers waiting at home are told their parcel hasn't left. It takes nine days and a spike in support calls before someone traces it to the feed.

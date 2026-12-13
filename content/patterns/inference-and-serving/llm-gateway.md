@@ -38,6 +38,8 @@ This usually bites at the point where LLM use stops being one experiment and bec
 
 ## Example Scenario
 
+*Illustrative scenario: the team, product and details are made up.*
+
 An e-commerce company has four teams using LLMs: search, support, catalogue enrichment and an internal analytics bot. Each calls providers directly with its own key and client code.
 
 **Without the pattern.** On a Friday evening the catalogue team launches a backfill that rewrites product descriptions. A bug makes it loop over the same products. Nobody notices until Monday, when finance forwards an invoice several times larger than usual and asks which team caused it. It takes a day of digging through four sets of logs to find out. Meanwhile the support team's retry loop has been hammering a rate-limited provider all weekend, and their assistant has been timing out for customers.

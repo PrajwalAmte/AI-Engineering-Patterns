@@ -40,6 +40,8 @@ Every team building agents writes some version of this, usually as a `max_iterat
 
 ## Example Scenario
 
+*Illustrative scenario: the team, product and details are made up.*
+
 An accounting firm uses an agent to reconcile bank statements against the ledger: it matches transactions, investigates differences and proposes adjusting entries.
 
 **Without the pattern.** The loop has a 50-iteration cap. On one client, the agent misreads a currency column and keeps trying to match the same three transactions. It uses all 50 iterations, about forty minutes, before stopping with an error, and the 200 transactions it did reconcile are thrown away. On another client, many tiny, cheap steps keep it running for hours without reaching the cost alert.

@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { parseDocument } from 'yaml'
-import { checkPattern, PILLARS, REQUIRED_SECTIONS, splitFrontmatter } from '@/lib/pattern-checks.mjs'
+import { checkPattern, PILLARS, REQUIRED_SECTIONS, SCENARIO_LABEL, splitFrontmatter } from '@/lib/pattern-checks.mjs'
 
 interface Props {
   existingTitles: string[]
@@ -19,6 +19,8 @@ const MAX_PREFILL_URL = 7000
 function template(handle: string) {
   const month = new Date().toISOString().slice(0, 7)
   const sections = REQUIRED_SECTIONS.map((h) => {
+    if (h === 'Example Scenario')
+      return `## ${h}\n\n${SCENARIO_LABEL}\n\nTODO: the setting, one team and product.\n\n**Without the pattern.** TODO: what goes wrong.\n\n**With the pattern.** TODO: the same moment, handled.`
     if (h === 'Implementation Example')
       return `## ${h}\n\nNo tested example yet. Describe in a few lines how you would implement it.`
     if (h === 'Trade-offs') return `## ${h}\n\n- **First trade-off.** What you give up.\n- **Second trade-off.** What you give up.`

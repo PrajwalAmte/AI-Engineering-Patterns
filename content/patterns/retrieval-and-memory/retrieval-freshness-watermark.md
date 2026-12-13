@@ -33,6 +33,8 @@ This hits any team whose corpus changes: pricing, policies, product docs with ve
 
 ## Example Scenario
 
+*Illustrative scenario: the team, product and details are made up.*
+
 A bank's internal assistant helps branch staff answer customer questions about fees and policies, using an index of policy PDFs going back several years.
 
 **Without the pattern.** In April the overdraft fee changes. The new PDF is indexed, but the old one is still there, with nearly identical wording. A customer asks a staff member about the fee; the assistant retrieves both chunks and answers with the old amount, because the older document happened to rank first. Another staff member gets an answer that averages the two. The customer is charged the new fee and complains that they were told otherwise.

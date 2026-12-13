@@ -37,6 +37,8 @@ The cost of ignoring it is a retriever that is good on demos and unreliable on t
 
 ## Example Scenario
 
+*Illustrative scenario: the team, product and details are made up.*
+
 A developer-tools company runs a docs assistant for its API. Questions range from "how do I paginate results?" to "what does error E-4012 mean?"
 
 **Without the pattern.** The index is vector-only. A user pastes `E-4012: idempotency key reused` and gets back a general page about payment errors and the page for `E-4013`, which embeds almost identically. The assistant explains the wrong error with confidence. The team adds keyword search as a fallback "when vector results look bad", but nobody can define "look bad", so the fallback rarely triggers.

@@ -34,6 +34,8 @@ This matters to teams that change models often, because providers release new ve
 
 ## Example Scenario
 
+*Illustrative scenario: the team, product and details are made up.*
+
 A tax-preparation app's assistant answers questions about deductions. A cheaper model has just come out, and it matches the current one on the team's 200-question eval set.
 
 **Without the pattern.** The team ships it to 5% of users as a canary. Within a day, a few users who wrote in Spanish or pasted entire tax notices get muddled answers. The canary is too small to show a clear signal in satisfaction scores, so the rollout continues for a week while complaints trickle in, and the team argues about whether the new model is actually worse.

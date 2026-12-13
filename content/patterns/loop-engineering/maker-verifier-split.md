@@ -37,6 +37,8 @@ This matters as soon as an agent's output is used without a person reading every
 
 ## Example Scenario
 
+*Illustrative scenario: the team, product and details are made up.*
+
 An insurance company uses an agent to turn new policy rules, written by underwriters in plain English, into validation code for its quoting system.
 
 **Without the pattern.** An underwriter writes "drivers under 25 with fewer than two years' licence history need manual review". The agent misreads it as "or", writes the rule, then reviews its own code against its own interpretation and approves it. The rule ships and sends far too many quotes to manual review. Underwriters complain about the queue for a week before someone reads the code.

@@ -33,6 +33,8 @@ Tasks with this shape include planning and scheduling with many constraints, mer
 
 ## Example Scenario
 
+*Illustrative scenario: the team, product and details are made up.*
+
 A university's timetabling team uses a model to draft exam schedules that must satisfy room capacities, staff availability and "no student has two exams on the same day".
 
 **Without the pattern.** The tool generates five candidate schedules and keeps the one with the fewest violations. One candidate gets the room capacities perfect but has clashes for joint-honours students. Another avoids all student clashes but double-books two rooms. The "best" candidate still has six violations, and asking the model to try again produces new schedules with different problems. Staff end up fixing it by hand.

@@ -31,6 +31,8 @@ Ignoring it is cheap at first and expensive later: the bill grows with the corpu
 
 ## Example Scenario
 
+*Illustrative scenario: the team, product and details are made up.*
+
 A support platform tags every closed ticket with a topic and a sentiment score each night, so the product team's dashboards are ready by morning. The job started at a few hundred tickets. A year later it is 120,000 a night.
 
 **Without the pattern.** The job loops over tickets and calls the same chat endpoint the live assistant uses. Around 2 a.m. it starts hitting rate limits, and so do the few overnight users talking to the assistant. A deploy restarts the worker at ticket 70,000; with no checkpoint it starts from the beginning, finishes after the team arrives, and the dashboards are half empty for standup. The night's cost is roughly one and a half times what the work should have cost.

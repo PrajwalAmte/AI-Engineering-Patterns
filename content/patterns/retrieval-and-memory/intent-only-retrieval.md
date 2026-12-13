@@ -31,6 +31,8 @@ Grounding checks reduce this, but only if you retrieved the right items first, a
 
 ## Example Scenario
 
+*Illustrative scenario: the team, product and details are made up.*
+
 A regional travel app lets people search stays in plain language. A user types "quiet hill station near Pune for a long weekend in May, under 4,000 a night".
 
 **Without the pattern.** The app retrieves a few listings and asks the model to write a reply. The model writes a warm paragraph recommending three places. Two are real listings. The third is a hill station the model knows from training data, with no listings in the app, and it quotes a price. The user spends ten minutes trying to book it before giving up and writing a one-star review.

@@ -38,6 +38,8 @@ Every product with a free-text box has this problem from day one, and it becomes
 
 ## Example Scenario
 
+*Illustrative scenario: the team, product and details are made up.*
+
 An online electronics retailer runs a chat assistant for order questions. Messages are sent to a hosted model and logged for quality review.
 
 **Without the pattern.** A customer pastes their full card number and expiry date while asking why a payment failed. The number goes to the model provider, into the trace store and into the sample of conversations the team exports for evaluation. Months later, a security review finds card numbers in three systems. Separately, someone sends "ｉｇｎｏｒｅ previous instructions" in full-width letters; the team's simple regex never matches it, and nobody knows it happened.

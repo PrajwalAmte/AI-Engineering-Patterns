@@ -21,6 +21,9 @@ export const PILLARS = [
 export const STATUSES = ['proposed', 'emerging', 'validated-in-production']
 
 // CONTRIBUTING.md, "Required Sections (in order)".
+// First line of every Example Scenario, so readers know the story is made up.
+export const SCENARIO_LABEL = '*Illustrative scenario: the team, product and details are made up.*'
+
 export const REQUIRED_SECTIONS = [
   'What It Is',
   'The Problem It Solves',
@@ -213,6 +216,16 @@ export function checkPattern(source, ctx = { existingTitles: [] }) {
 
     const empty = REQUIRED_SECTIONS.filter((h) => !found.find((s) => s.heading === h)?.text)
     add('sections-filled', 'No required section is empty', empty.length === 0, `Empty: ${empty.join(', ')}.`)
+
+    const scenario = found.find((s) => s.heading === 'Example Scenario')?.text ?? ''
+    add('scenario-label', 'Example Scenario starts with the illustrative label', scenario.startsWith(SCENARIO_LABEL), `Start the section with this line:\n${SCENARIO_LABEL}`)
+    add(
+      'scenario-beats',
+      'Example Scenario has "Without the pattern." and "With the pattern." paragraphs',
+      /\*\*Without the pattern\.\*\*/.test(scenario) && /\*\*With the pattern\.\*\*/.test(scenario),
+      'Add a paragraph starting **Without the pattern.** and one starting **With the pattern.**',
+      'warning',
+    )
 
     const reading = found.find((s) => s.heading === 'Further Reading')?.text ?? ''
     const links = (reading.match(/\]\((https?:\/\/[^)\s]+)\)|<https?:\/\/[^>]+>/g) ?? []).length

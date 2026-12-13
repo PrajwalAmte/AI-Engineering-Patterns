@@ -36,6 +36,8 @@ This catches up with teams when an LLM feature moves from experiment to somethin
 
 ## Example Scenario
 
+*Illustrative scenario: the team, product and details are made up.*
+
 A company sells an AI meeting-notes product to businesses. Its summarizer uses a hosted model, a prompt and a speaker-identification step.
 
 **Without the pattern.** A large prospect's security team sends a questionnaire: intended use, known limitations, evaluation results, model version. The wiki page says the summarizer was evaluated on English meetings last spring. Since then, the model alias has moved twice and the prompt has changed. Nobody knows whether the evaluation still holds, and sales wants to add "supports Spanish", which was never tested. An engineer spends a week rebuilding the answers.

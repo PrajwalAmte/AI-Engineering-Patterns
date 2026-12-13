@@ -31,6 +31,8 @@ The damage spreads beyond the request. One invented value ends up in your databa
 
 ## Example Scenario
 
+*Illustrative scenario: the team, product and details are made up.*
+
 A recruiting platform uses a model to tag incoming job postings with a seniority level and a job family, which power the search filters candidates use.
 
 **Without the pattern.** The prompt lists the allowed values and asks the model to use them. Most postings come back clean. Over a month, a few come back with "Senior-ish", "Lead/Staff" and "Data & AI", a family that doesn't exist. They are stored as-is. "Data & AI" appears as a new option in the filter menu with eleven jobs in it, and candidates filtering by "Data" miss those jobs. Someone writes a mapping script; next month there are new odd values.

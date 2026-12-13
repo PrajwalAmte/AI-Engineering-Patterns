@@ -31,6 +31,8 @@ The cost of getting it wrong is lopsided. A mistaken automatic decision may be f
 
 ## Example Scenario
 
+*Illustrative scenario: the team, product and details are made up.*
+
 A healthcare network merges duplicate patient records from different clinics. A model scores each pair of records for how likely they are to be the same person.
 
 **Without the pattern.** At first every pair is reviewed by staff, and the queue grows to thousands. The team then sets one threshold and merges everything above it automatically. A month later, a doctor finds that two patients with the same name and birth year, who are different people, were merged into one record. Nobody can tell how many other merges came from the same weak rule, and unmerging means rebuilding the records by hand.

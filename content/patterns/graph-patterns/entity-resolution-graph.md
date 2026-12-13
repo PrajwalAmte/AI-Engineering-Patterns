@@ -32,6 +32,8 @@ Any team that joins data from more than one system meets this: CRM, billing, sup
 
 ## Example Scenario
 
+*Illustrative scenario: the team, product and details are made up.*
+
 A B2B software company builds an account assistant that answers questions across CRM, billing and support data for account managers.
 
 **Without the pattern.** The graph has "Northwind Ltd" from the CRM, "NORTHWIND LIMITED" from billing and "Northwind" from support. An account manager asks whether Northwind has open urgent tickets and a renewal coming up. The assistant finds the renewal on one node and no tickets, because the tickets hang off another node. It says the account looks healthy. A week later the customer churns, citing unresolved outages. A first attempt at fuzzy matching then merges "Northwind Ltd" with "Northwind Traders", an unrelated customer with a different tax ID.

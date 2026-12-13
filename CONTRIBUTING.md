@@ -64,7 +64,7 @@ Valid status values: `proposed`, `emerging`, `validated-in-production`.
 
 1. **What It Is** — One paragraph. Plain language.
 2. **The Problem It Solves** — Who runs into this, at what stage or scale, what breaks or costs too much, and what it costs to ignore. About 150–200 words. Don't explain the solution here.
-3. **Example Scenario** — A short, concrete story (about 120–200 words) in three beats: the setting (a team and product), what goes wrong without the pattern, and the same moment with it. Illustrative only: no real company presented as having the incident, no invented statistics. Where possible, use the same domain and names as the runnable example.
+3. **Example Scenario** — A short, concrete story (about 120–200 words). It starts with the line `*Illustrative scenario: the team, product and details are made up.*`, then three beats: the setting (a team and product), a paragraph starting **Without the pattern.**, and one starting **With the pattern.** Illustrative only: no real company presented as having the incident, no invented statistics. Where possible, use the same domain and names as the runnable example.
 4. **How It Works** — Step-by-step mechanism. Diagrams where useful.
 5. **When to Use It** — Specific conditions and workload types.
 6. **When NOT to Use It** — Explicit anti-use-cases. This section is mandatory.

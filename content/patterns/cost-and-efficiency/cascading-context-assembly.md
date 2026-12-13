@@ -33,6 +33,8 @@ Teams usually set `k` once, early, by trying a few questions, and then raise it 
 
 ## Example Scenario
 
+*Illustrative scenario: the team, product and details are made up.*
+
 A hotel chain's guest assistant answers questions from a knowledge base of property guides, policies and local information.
 
 **Without the pattern.** The assistant always retrieves 15 chunks, a number reached after complaints about incomplete answers to complex questions like "can I bring my dog, and is there a pet fee at the beach property?". Most questions are "what time is breakfast?" or "is there parking?", which the first chunk answers. Every one of them still pays for 15 chunks, and a few breakfast answers get muddled by details from other properties' guides.

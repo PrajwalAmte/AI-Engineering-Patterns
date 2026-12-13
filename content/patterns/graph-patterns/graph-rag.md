@@ -36,6 +36,8 @@ This matters to teams whose questions are about relationships: dependencies betw
 
 ## Example Scenario
 
+*Illustrative scenario: the team, product and details are made up.*
+
 A fintech company's platform team has an internal assistant that answers questions about its systems, using runbooks, a service catalogue and ownership files.
 
 **Without the pattern.** During an incident, the on-call engineer asks "if the payments database goes down, which teams need to know?". Vector search returns the payments database runbook and a postmortem that mentions it. The assistant names the payments team and stops. It misses the checkout service and the refunds service, both of which depend on that database, and the two teams that own them. Those teams find out from their own alerts twenty minutes later.

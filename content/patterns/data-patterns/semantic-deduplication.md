@@ -33,6 +33,8 @@ This gets worse with the age and size of the knowledge base, and with every new 
 
 ## Example Scenario
 
+*Illustrative scenario: the team, product and details are made up.*
+
 A company's IT helpdesk assistant indexes the internal wiki, the help centre and years of support macros.
 
 **Without the pattern.** An employee on the single-sign-on setup asks how to reset their password. The top five chunks are the wiki page, the help-centre article and three macros, all explaining the self-service reset link. The SSO caveat ("if you sign in with SSO, reset through the identity portal instead") ranks sixth and is never seen. The assistant sends the employee to a reset page that doesn't apply to them. They raise a ticket.

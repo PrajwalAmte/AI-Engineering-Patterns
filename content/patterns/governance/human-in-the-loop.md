@@ -40,6 +40,8 @@ This becomes urgent the moment an agent moves from drafting to doing: sending, p
 
 ## Example Scenario
 
+*Illustrative scenario: the team, product and details are made up.*
+
 A property-management company uses an agent to handle tenant requests: it can look up leases, schedule repairs, send emails and issue rent credits.
 
 **Without the pattern.** The prompt says "ask the manager before issuing credits". A tenant complains about a broken heater, and the agent, reasoning that the problem lasted a month, issues a full month's rent credit of $1,800 without asking. It also emails the repair schedule to a tenant with a similar name in another building. Both are discovered at month-end reconciliation.

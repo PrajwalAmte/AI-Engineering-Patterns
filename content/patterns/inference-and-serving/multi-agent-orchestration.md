@@ -33,6 +33,8 @@ Splitting the work gives each subtask its own full context and lets independent 
 
 ## Example Scenario
 
+*Illustrative scenario: the team, product and details are made up.*
+
 A procurement team uses an internal assistant to shortlist vendors. A request comes in: compare six observability vendors on security certifications, pricing model and integrations with the company's stack.
 
 **Without the pattern.** One agent searches, reads pricing pages and security docs, and keeps everything in one context. By the fifth vendor its context is full of raw HTML and earlier search results. It summarizes old turns to make room, losing the detail that vendor two lacks a certification the company requires. The report recommends vendor two. Someone on the security team catches it a week later.

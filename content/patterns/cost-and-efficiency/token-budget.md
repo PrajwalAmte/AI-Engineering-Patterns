@@ -34,6 +34,8 @@ This shows up once a prompt has several parts competing for space: instructions,
 
 ## Example Scenario
 
+*Illustrative scenario: the team, product and details are made up.*
+
 A customer-success platform's assistant drafts replies using the account's history, retrieved help articles and the customer's latest message.
 
 **Without the pattern.** For most accounts it works. For a large customer with a long history, the conversation plus twenty help articles fill the window almost completely. The model's reply stops halfway through a sentence, because there was no room left for output. On another request, the SDK silently trims from the start, dropping the system prompt's tone guidelines, and the draft comes out curt. Neither problem reproduces with a small test account.

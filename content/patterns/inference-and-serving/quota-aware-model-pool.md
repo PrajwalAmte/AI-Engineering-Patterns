@@ -32,6 +32,8 @@ The cost of ignoring it is an app that works in the morning and breaks every aft
 
 ## Example Scenario
 
+*Illustrative scenario: the team, product and details are made up.*
+
 A student builds a study app that turns lecture notes into flashcards and answers questions about them. It runs on free tiers from two providers: a strong model with a small daily allowance and a lighter model with a much larger one.
 
 **Without the pattern.** Every request goes to the strong model. A nightly job that regenerates flashcards for all users runs at midnight and uses most of the day's allowance. By mid-morning the strong model returns 429s, and the question feature shows "Something went wrong" to everyone, while the lighter model's allowance sits untouched. Users retry, which only adds to the errors.

@@ -33,6 +33,8 @@ Every RAG system has this problem, and it gets worse as the product's audience w
 
 ## Example Scenario
 
+*Illustrative scenario: the team, product and details are made up.*
+
 An HR team launches an internal assistant over the employee handbook, benefits guides and office FAQs. The handbook has no section on sabbaticals.
 
 **Without the pattern.** An employee asks "how long a sabbatical can I take after five years?" Retrieval returns the five nearest chunks: the annual leave policy, the long-service award, the unpaid leave form and two holiday calendars. The model, told to answer from the context, combines them into "after five years you can take up to four weeks of sabbatical leave". It sounds official. The employee books travel, then learns from HR that there is no sabbatical policy.

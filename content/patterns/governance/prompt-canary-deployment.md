@@ -33,6 +33,8 @@ The cost of ignoring it is that every prompt edit is a full production release w
 
 ## Example Scenario
 
+*Illustrative scenario: the team, product and details are made up.*
+
 A language-learning app's tutor assistant corrects learners' sentences and explains grammar. A product manager edits the prompt to "be more encouraging and concise".
 
 **Without the pattern.** The edit goes live for everyone. Within hours, the tutor starts skipping corrections for small mistakes because it is "being encouraging", and its JSON for the mistake-highlighting feature breaks on long sentences, so highlights disappear. Support tickets arrive overnight. The team rolls back by hand the next morning, but can't say exactly which users saw the new version.

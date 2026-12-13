@@ -33,6 +33,8 @@ The result is that you pay flagship prices for "what's your refund policy?" The 
 
 ## Example Scenario
 
+*Illustrative scenario: the team, product and details are made up.*
+
 A travel booking site runs a help assistant on the provider's largest model. Most questions are "can I change my seat?" or "where is my booking reference?". A minority are hard: multi-leg rebooking after a cancellation, or comparing fare rules.
 
 **Without the pattern.** Usage doubles over the summer and so does the bill. Finance asks for a cut. The team switches the whole assistant to a small model. The bill drops, but rebooking answers get noticeably worse: the small model misreads fare rules and tells one customer a change is free when it isn't. Support escalations rise, and the team switches back to the big model for everything.

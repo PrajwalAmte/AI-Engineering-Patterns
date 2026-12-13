@@ -32,6 +32,8 @@ This matters as soon as an LLM call sits on a user-facing path and you have any 
 
 ## Example Scenario
 
+*Illustrative scenario: the team, product and details are made up.*
+
 A legal-tech startup's contract review tool sends each clause to a hosted model and shows a risk summary. It has a second provider configured, but switching is a manual feature flag.
 
 **Without the pattern.** One afternoon the primary provider starts degrading. Calls still return 200, but many take 30 seconds and some come back empty. The tool's retry logic tries each failed clause three times, so a 40-clause contract now takes minutes and some summaries are blank. Users refresh, adding more load. The on-call engineer is in a meeting; it is 50 minutes before someone sees the latency graph and flips the flag.

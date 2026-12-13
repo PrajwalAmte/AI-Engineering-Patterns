@@ -32,6 +32,8 @@ The teams that feel this are those where latency is part of the product: autocom
 
 ## Example Scenario
 
+*Illustrative scenario: the team, product and details are made up.*
+
 A customer-support platform offers agents a "suggest reply" button that drafts a response to the open ticket. Agents use it dozens of times an hour.
 
 **Without the pattern.** Most suggestions arrive in two or three seconds. A few times an hour, one takes 25 seconds, because the request landed in a busy queue. The client times out at 20 seconds and retries, so the agent waits nearly a minute. Agents decide the button is unreliable and stop using it, which is what the product team sees in the usage numbers.

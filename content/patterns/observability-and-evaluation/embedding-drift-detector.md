@@ -40,6 +40,8 @@ This matters for any team running retrieval in production, and more so once the 
 
 ## Example Scenario
 
+*Illustrative scenario: the team, product and details are made up.*
+
 A project-management SaaS has a help assistant built on its documentation. In March the company launches an automation builder.
 
 **Without the pattern.** Users start asking how to trigger automations from webhooks. The docs for the new feature are still in draft, so retrieval returns the nearest thing it has: old pages about email notifications and integrations. The assistant answers fluently and wrongly. Nothing on the dashboards changes: latency, error rate and cost are all normal. Two weeks later a support lead notices a run of tickets that say "the assistant told me to…" and traces them back.

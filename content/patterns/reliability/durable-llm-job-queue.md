@@ -36,6 +36,8 @@ Teams meet these the week they move from one worker to several, or start deployi
 
 ## Example Scenario
 
+*Illustrative scenario: the team, product and details are made up.*
+
 A medical-records startup lets clinics upload scanned referral letters. Each upload becomes a background job that extracts patient details and a summary, which takes about a minute per document.
 
 **Without the pattern.** Workers poll for `status = 'queued'`, read the row, then set it to processing. With three replicas, two workers sometimes grab the same letter, so the clinic is billed twice and sees two summaries. A Tuesday deploy kills a worker mid-job; the letter stays "processing" until a clinic calls support the next morning. One corrupt PDF crashes the parser, goes back on the queue, and crashes every worker that touches it, all night.

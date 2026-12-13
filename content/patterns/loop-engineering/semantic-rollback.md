@@ -37,6 +37,8 @@ This hits any workflow with several dependent steps that call models or external
 
 ## Example Scenario
 
+*Illustrative scenario: the team, product and details are made up.*
+
 An investment research firm runs a nightly workflow per company: fetch filings, extract financials, analyse the trends, write a two-page brief for analysts.
 
 **Without the pattern.** One night, the extraction step for a company returns an empty revenue table because the filing's PDF layout changed. The workflow continues. The analysis step reasons over missing numbers and the brief confidently says revenue "declined sharply". An analyst forwards it to a client before noticing. On another night, the analysis step times out and the whole workflow restarts, fetching and extracting forty filings again.

@@ -40,6 +40,8 @@ Stalls are common in any loop that revises its own work: coding agents, writing 
 
 ## Example Scenario
 
+*Illustrative scenario: the team, product and details are made up.*
+
 A marketing team uses an agent to tighten product descriptions to fit a 300-character limit while keeping three required selling points.
 
 **Without the pattern.** For one product, the agent alternates between two drafts. One fits the limit but drops the warranty mention. The next restores the warranty and goes over the limit. The loop runs to its 15-iteration cap, flipping back and forth, and returns the last draft, which is over the limit. Across the catalogue, a lot of the agent's spend goes on loops like this one.
