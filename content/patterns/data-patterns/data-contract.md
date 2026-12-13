@@ -23,14 +23,25 @@ Data teams have used contracts for years. They matter more for AI systems becaus
 
 ## The Problem It Solves
 
+
 Your RAG index is built from the support team's ticket export, and the support team doesn't know your index exists. Over a quarter:
 
 - They rename `ticket_id` to `customer_ticket_id`. Your join silently matches nothing.
-- A form change makes `body` empty for 10% of tickets. Your schema allowed nulls, so nothing complained, and retrieval quality quietly drops.
+- A form change leaves `body` empty for a large share of tickets. Your schema allowed nulls, so nothing complained, and retrieval quality quietly drops.
 - They add a priority value, `urgent`, that your routing logic has never seen.
 - The export moves from hourly to daily. Your "current" answers are now a day old.
 
 You find out about each one from a user complaint, weeks later.
+
+This happens wherever an AI system consumes data owned by another team, which is almost always. The producing team isn't careless; they simply have no way to know who depends on what. Traditional pipelines often fail loudly on such changes. Models and indexes don't: they keep producing answers, just worse ones, and the debugging starts from "the assistant seems off lately".
+
+## Example Scenario
+
+A logistics company's assistant answers "where is my parcel?" using a shipment-events feed owned by the operations data team.
+
+**Without the pattern.** Operations replaces the status value `out_for_delivery` with `with_courier` to match a new carrier's terms. Nobody tells the AI team. The assistant's logic only recognises the old value, so every parcel with the new status is described as "in transit at the depot". Customers waiting at home are told their parcel hasn't left. It takes nine days and a spike in support calls before someone traces it to the feed.
+
+**With the pattern.** The feed has a contract listing allowed status values, null-rate limits and a freshness bound. When operations changes the value in their code, the contract check in their CI flags a new enum value as a breaking change. They bump the contract's major version, and the AI team gets a heads-up and a migration window. If the change had slipped through anyway, the consumer's ingestion check would have quarantined the first batch with an unknown status, rather than letting the assistant read it.
 
 ## How It Works
 

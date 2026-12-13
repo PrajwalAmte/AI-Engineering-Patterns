@@ -24,9 +24,20 @@ The second half of the pattern is what turns it from a UX choice into an enginee
 
 ## The Problem It Solves
 
-Vision and extraction models are useful and imprecise. Calorie estimates from a photo are typically off by a fifth or more, and receipt totals pick up the subtotal. Committing that output automatically fills your database with plausible errors that nobody reviews. Hiding the model behind a "confirm" button invites people to click through.
+
+Vision and extraction models are useful and imprecise. Calorie estimates from a photo can be well off, and receipt totals pick up the subtotal. Committing that output automatically fills your database with plausible errors that nobody reviews. Hiding the model behind a "confirm" button invites people to click through.
 
 Meanwhile most teams have no idea how good the feature actually is in production. The evidence is there, in every correction users make, but it's thrown away.
+
+This applies to any feature where a model fills in a record that a person owns: expense reports, meal logs, CRM updates, support ticket fields, medical notes, insurance forms. The design decision usually gets made by accident, in the first prototype: either the model writes straight to the database, or the person retypes everything and the model barely helps. The cost of ignoring it is either a database quietly full of model errors, or a feature people don't trust, plus no measurement of which fields the model gets wrong.
+
+## Example Scenario
+
+A fitness app lets users photograph a meal and logs the foods, portions and calories.
+
+**Without the pattern.** Early versions save the model's estimate straight to the food diary. A photo of a pasta dish is logged as a small portion at 450 calories; the user ate twice that, and their weekly totals are now off. Users who notice stop trusting the feature; users who don't notice get wrong numbers. The team has no idea how accurate the feature is, because nobody records what users would have changed.
+
+**With the pattern.** The model's output becomes a draft. The user sees each food, portion and calorie estimate in an editable form, with "portion estimated" next to the portion. They change the portion to "large" and commit. Nothing reaches the diary until they do. Each commit records the model's values next to the user's. After a month the team can see that food names are almost always accepted, while portion sizes are often edited upward, so they focus the next model update on portions.
 
 ## How It Works
 

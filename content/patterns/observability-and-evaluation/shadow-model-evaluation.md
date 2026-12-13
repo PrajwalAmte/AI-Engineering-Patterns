@@ -25,9 +25,20 @@ Shadowing is long-standing practice for backend services. The LLM-specific parts
 
 ## The Problem It Solves
 
+
 Offline evals and benchmarks don't look like your traffic. A new model that wins on your 200-case test set can still lose on the long tail of real questions: odd formats, other languages, very long pasted inputs. A canary rollout finds that out by showing a worse model to real users.
 
 Shadowing gets you real traffic with zero user exposure. It costs extra inference, and it can't measure anything that depends on users reacting to the answer.
+
+This matters to teams that change models often, because providers release new versions every few months and the cheaper option is always tempting. It matters most where a bad answer is costly: regulated domains, paying customers, agents that take actions. Without a way to compare on real inputs, model upgrades are decided on a benchmark and a few hand-picked examples, and the long-tail regressions are discovered by users. The usual compromise, a small canary, still exposes real people and gives too few comparisons to tell a real difference from noise.
+
+## Example Scenario
+
+A tax-preparation app's assistant answers questions about deductions. A cheaper model has just come out, and it matches the current one on the team's 200-question eval set.
+
+**Without the pattern.** The team ships it to 5% of users as a canary. Within a day, a few users who wrote in Spanish or pasted entire tax notices get muddled answers. The canary is too small to show a clear signal in satisfaction scores, so the rollout continues for a week while complaints trickle in, and the team argues about whether the new model is actually worse.
+
+**With the pattern.** For two weeks, a sample of real questions also goes to the candidate in the background. Its answers are never shown, and its tools are disabled. A pairwise judge compares each pair in both orders. The candidate wins clearly on short English questions and loses on long pasted documents and Spanish questions. Overall, its pessimistic win-rate estimate stays below 50%, so it is not promoted. The team routes only short English questions to it, which is where it was better.
 
 ## How It Works
 

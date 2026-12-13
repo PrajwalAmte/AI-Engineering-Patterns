@@ -28,12 +28,23 @@ On plateau or oscillation, the loop stops and returns the *best* iteration, whic
 
 ## The Problem It Solves
 
+
 An iteration ceiling guarantees the loop ends, but only after it has used every iteration. Two stall shapes are common:
 
 - A coding agent applies the same patch for the fourth time, with a reworded commit message each time.
 - A Reflexion-style loop where the reflection keeps "fixing" the actor back and forth between two approaches.
 
 Both burn the remaining budget, and add latency, while producing nothing new.
+
+Stalls are common in any loop that revises its own work: coding agents, writing and editing loops, optimisation loops, agents retrying a tool. They are hard to see from outside, because each iteration looks like activity: new tokens, new tool calls, slightly different text. Iteration caps get set generously to allow hard tasks to finish, which means a stalled loop wastes the most. And in an oscillating loop, the final iteration is often not the best one, so stopping at the cap can return a worse result than the loop had earlier.
+
+## Example Scenario
+
+A marketing team uses an agent to tighten product descriptions to fit a 300-character limit while keeping three required selling points.
+
+**Without the pattern.** For one product, the agent alternates between two drafts. One fits the limit but drops the warranty mention. The next restores the warranty and goes over the limit. The loop runs to its 15-iteration cap, flipping back and forth, and returns the last draft, which is over the limit. Across the catalogue, a lot of the agent's spend goes on loops like this one.
+
+**With the pattern.** A monitor compares each draft with recent ones and tracks a score: within the limit, and how many selling points are present. After the drafts repeat in an A-B-A-B pattern twice, it reports oscillation and stops the loop. It returns the best draft seen, the one that came closest on both counts, and flags the product for a copywriter. The loop ends after a handful of iterations instead of fifteen.
 
 ## How It Works
 

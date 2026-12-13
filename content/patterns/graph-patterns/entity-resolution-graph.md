@@ -23,9 +23,20 @@ Entity resolution (record linkage) is decades old. What makes it a pattern for A
 
 ## The Problem It Solves
 
+
 Without resolution, your knowledge graph holds three Acmes. Facts about Acme's contract are on one node and facts about its support tickets on another, so "does Acme have open P1s on an expiring contract?" can't be answered by traversal. The answer exists, split across three nodes.
 
 Naive resolution fails the other way. Plain connected components over fuzzy matches can chain "Apex Labs" to "Apex" to "Apex Dental", and two unrelated companies become one entity. The model then reports one company's outage to the other's account manager.
+
+Any team that joins data from more than one system meets this: CRM, billing, support, product analytics, contracts. It appears the moment a graph or an assistant is expected to answer questions that span those systems, which is usually the reason it was built. The cost of skipping resolution is answers that are incomplete without saying so. The cost of careless resolution is worse: answers that confidently mix two customers' data, which can also be a privacy problem.
+
+## Example Scenario
+
+A B2B software company builds an account assistant that answers questions across CRM, billing and support data for account managers.
+
+**Without the pattern.** The graph has "Northwind Ltd" from the CRM, "NORTHWIND LIMITED" from billing and "Northwind" from support. An account manager asks whether Northwind has open urgent tickets and a renewal coming up. The assistant finds the renewal on one node and no tickets, because the tickets hang off another node. It says the account looks healthy. A week later the customer churns, citing unresolved outages. A first attempt at fuzzy matching then merges "Northwind Ltd" with "Northwind Traders", an unrelated customer with a different tax ID.
+
+**With the pattern.** Names are normalised and candidate pairs are scored using name similarity, email domains and city. Pairs are merged strongest first, and any merge that would put two different tax IDs in one cluster is refused. The three Northwind records become one entity; Northwind Traders stays separate, and the refused merge goes to a review queue. Now the assistant finds the renewal and the open urgent tickets on the same entity, and flags the account as at risk.
 
 ## How It Works
 

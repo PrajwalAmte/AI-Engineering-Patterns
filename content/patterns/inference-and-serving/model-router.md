@@ -24,9 +24,20 @@ The decision can be a few rules, a small trained classifier, or a call to a chea
 
 ## The Problem It Solves
 
-Look at a day of real traffic for almost any assistant and you'll find that most queries are easy: lookups, reformatting, short factual answers. A smaller model handles these as well as the flagship does. Teams still send everything to the flagship, because it was the model used in the demo and nobody wants to be the one who made answers worse.
+
+Look at a day of real traffic for almost any assistant and you'll find that most queries are easy: lookups, reformatting, short factual answers. A smaller model handles these as well as the flagship does, faster and at a fraction of the price. Teams still send everything to the flagship, because it was the model used in the demo and nobody wants to be the one who made answers worse.
+
+This is fine while traffic is small. It starts to hurt when a feature takes off: the bill grows linearly with usage, latency is the flagship's latency for every request, and the flagship's rate limits become the ceiling for the whole product. Teams then react with blunt fixes, such as switching everything to a cheaper model, which quietly breaks the hard queries that needed the big one.
 
 The result is that you pay flagship prices for "what's your refund policy?" The size of the waste depends on your traffic mix, so measure it. Replay a sample of logged queries through a smaller model and compare the answers before you build anything.
+
+## Example Scenario
+
+A travel booking site runs a help assistant on the provider's largest model. Most questions are "can I change my seat?" or "where is my booking reference?". A minority are hard: multi-leg rebooking after a cancellation, or comparing fare rules.
+
+**Without the pattern.** Usage doubles over the summer and so does the bill. Finance asks for a cut. The team switches the whole assistant to a small model. The bill drops, but rebooking answers get noticeably worse: the small model misreads fare rules and tells one customer a change is free when it isn't. Support escalations rise, and the team switches back to the big model for everything.
+
+**With the pattern.** A router scores each query. Short lookups go to the small model; anything with several flights, "compare" or "why" goes to the large one. Each small-model answer passes a quick check (not empty, not a refusal, mentions a booking field when asked about one). The few that fail escalate to the large model. The bill falls, rebooking quality stays where it was, and the team watches the escalation rate to see if the small tier is being asked too much.
 
 ## How It Works
 

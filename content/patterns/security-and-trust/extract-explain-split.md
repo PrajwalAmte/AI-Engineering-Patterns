@@ -24,9 +24,20 @@ The name is ours. The principle underneath is the familiar one of not letting a 
 
 ## The Problem It Solves
 
+
 Ask a model to "read this lab report and explain the results" and it does both in one step, which hides a nasty failure. It can misread `10.8` as `11`, swap a value with its reference range, or produce a test that isn't on the page, and then write a fluent, confident explanation of the wrong number. Because reading and explaining happened together, there's no checkpoint where anyone, or anything, could have caught it.
 
 Telling the model "only explain, don't change values" helps, but it's a request. Without a check in code, a model that changes a value or files a low result under "normal" goes straight to the user, with nothing to flag it.
+
+This matters most where the facts carry consequences: health reports, invoices and bank statements, contracts, insurance documents, test results of any kind. Teams in these domains often start with a single prompt because it demos well. The cost of keeping it is that the one error users can't spot, a plausible wrong number explained well, is the one the design makes most likely.
+
+## Example Scenario
+
+A health app lets people upload a blood test report and get a plain-language explanation of each result.
+
+**Without the pattern.** A user uploads a report showing haemoglobin at 10.8 g/dL, below the reference range. The model reads the PDF and explains every value in one step. It reads the haemoglobin as 11.8 and says it is "within the normal range, nothing to worry about". It also mentions a vitamin D result that isn't on the report. The explanation is warm and clear, and the user, reassured, doesn't follow up with their doctor.
+
+**With the pattern.** A parser reads the report into typed records: test, value, unit, reference range and source line. A validator rejects impossible values and flags contradictions. The model receives only the validated facts, haemoglobin 10.8 g/dL with its range and a "low" status, and writes the explanation. Code then rebuilds the numbers and statuses in the final answer from the extraction. The vitamin D sentence has no matching record, so it is removed. The user is told the haemoglobin is low and suggested to discuss it with their doctor.
 
 ## How It Works
 

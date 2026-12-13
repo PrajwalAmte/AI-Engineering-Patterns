@@ -24,9 +24,20 @@ None of this is new. What's specific to AI is *what* you record. A plain APM tra
 
 ## The Problem It Solves
 
-A user reports a slow, wrong answer. Without spans, you know the request took 9 seconds and returned something bad. You don't know whether retrieval found the wrong documents, the reranker dropped the right one, the prompt was truncated, or the model ignored good context. Debugging means reproducing the request locally and adding print statements, and the bug may not reproduce at all.
+
+A user reports a slow, wrong answer. Without spans, you know the request took 9 seconds and returned something bad. You don't know whether retrieval found the wrong documents, the reranker dropped the right one, the prompt was truncated, or the model ignored good context. Debugging means reproducing the request locally and adding print statements, and the bug may not reproduce at all, because retrieval results, model outputs and cache state have all changed since.
 
 Cost has the same problem. The invoice says $40k. Was that the summarization feature, one tenant's batch job, or an agent loop that ran 200 steps?
+
+This becomes painful as soon as a request involves more than one model call or a retrieval step, which is almost every production system. Request-level logs and APM traces stop at "POST /chat took 9s". Without step-level data, every quality or cost question becomes an investigation, and the answers are guesses.
+
+## Example Scenario
+
+A real-estate portal's assistant answers questions about listings using search, a reranker, a model call and a guardrail check.
+
+**Without the pattern.** An agent complains that the assistant took 12 seconds to say a flat has no parking when the listing clearly mentions a garage. The logs show one line: the request, its duration and the answer. The engineer reruns the question locally; it answers correctly in four seconds. The issue is closed as "couldn't reproduce". That month's model bill is also higher than expected, and nobody can say which feature drove it.
+
+**With the pattern.** Each request has a trace. The slow request's trace shows the search span returned 20 chunks, the reranker kept five, and the garage chunk was ranked sixth and dropped. The model span shows 3,100 input tokens and most of the 12 seconds. The fix, raising the reranker's keep count for listing questions, takes an hour. Rolling up cost by span name shows that a new comparison feature accounts for most of the month's increase, because it makes two model calls per request.
 
 ## How It Works
 

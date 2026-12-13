@@ -27,9 +27,20 @@ Retrieval over a knowledge graph instead of, or alongside, text chunks. Entities
 
 ## The Problem It Solves
 
+
 Vector search finds text that is *similar* to the question. Some questions need facts that are *connected* to it instead. "Which teams are affected if the payments database goes down?" requires following *depends on* from the database to services, then *owned by* from services to teams. No single chunk contains that answer, and the chunks that do contain pieces of it don't look like the question.
 
 Text retrieval tends to return the payments-db runbook and stop there. The model then guesses the rest, or says it doesn't know.
+
+This matters to teams whose questions are about relationships: dependencies between services, ownership, supply chains, org charts, customer and contract links, regulatory obligations. These are often the most valuable questions, asked during incidents, audits and planning. The usual workaround, adding more chunks, rarely works, because the relevant facts live in different documents that share no words with the question. The cost is an assistant that is fine on lookups and unreliable on exactly the questions that need several hops.
+
+## Example Scenario
+
+A fintech company's platform team has an internal assistant that answers questions about its systems, using runbooks, a service catalogue and ownership files.
+
+**Without the pattern.** During an incident, the on-call engineer asks "if the payments database goes down, which teams need to know?". Vector search returns the payments database runbook and a postmortem that mentions it. The assistant names the payments team and stops. It misses the checkout service and the refunds service, both of which depend on that database, and the two teams that own them. Those teams find out from their own alerts twenty minutes later.
+
+**With the pattern.** The service catalogue and ownership files are loaded into a graph. The question's entity, the payments database, is matched to its node. A two-hop traversal follows *depends on* to checkout and refunds, then *owned by* to their teams. These facts go into the prompt as short lines with sources. The answer lists all three teams and the path for each, and the engineer pages them at once.
 
 ## How It Works
 

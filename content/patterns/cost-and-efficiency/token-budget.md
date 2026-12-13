@@ -25,9 +25,20 @@ There are two hard rules. Never silently cut the system prompt or the user's que
 
 ## The Problem It Solves
 
-Without budgets, prompt size is decided by accident. Retrieval returns 20 chunks because `k=20` was the default. A long conversation pushes the window to 99% full, and the model's answer stops mid-sentence because no room was left for output. Someone adds three few-shot examples and every request gets 30% more expensive.
+
+Without budgets, prompt size is decided by accident. Retrieval returns 20 chunks because `k=20` was the default. A long conversation pushes the window to 99% full, and the model's answer stops mid-sentence because no room was left for output. Someone adds three few-shot examples and every request gets noticeably more expensive.
 
 Then the provider's error, or worse, its silent truncation, decides what the model sees. Often that means losing the start of the prompt, which is where your instructions live.
+
+This shows up once a prompt has several parts competing for space: instructions, history, retrieved documents and the user's input. It gets worse as features are added, because each team adds its own piece without seeing the whole. The failures are intermittent and input-dependent: the long conversation, the user who pasted a big document. That makes them hard to reproduce. The cost is cut-off answers, missing instructions, unpredictable bills and no data to say which part of the prompt is to blame.
+
+## Example Scenario
+
+A customer-success platform's assistant drafts replies using the account's history, retrieved help articles and the customer's latest message.
+
+**Without the pattern.** For most accounts it works. For a large customer with a long history, the conversation plus twenty help articles fill the window almost completely. The model's reply stops halfway through a sentence, because there was no room left for output. On another request, the SDK silently trims from the start, dropping the system prompt's tone guidelines, and the draft comes out curt. Neither problem reproduces with a small test account.
+
+**With the pattern.** The window is split into budgets: a reserve for the reply first, then the system prompt, history, retrieved articles and the user's message. Tokens are counted with the model's tokenizer. When the large account goes over, the least relevant articles are dropped first, then the oldest history turns. The system prompt and the customer's message are never trimmed; if they alone didn't fit, the request would be rejected with a clear error. Tokens per component are logged, so the team can see that history is the part that grows.
 
 ## How It Works
 

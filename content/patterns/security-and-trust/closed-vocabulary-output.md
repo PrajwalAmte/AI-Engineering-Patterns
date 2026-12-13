@@ -22,7 +22,20 @@ The model's output is limited to values you defined in advance: a set of allowed
 
 ## The Problem It Solves
 
+
 Free-form model output looks valid and isn't. Ask for a "month" and you can get "febuary", "late winter" or "any time". Ask for a category and you get one that your code has never heard of, which then falls through a `switch`, gets stored, and shows up in a filter menu. Asking the model to "only use these values" in the prompt works most of the time, which is the worst reliability level because it hides the failures until production.
+
+This hits any system where model output feeds code rather than people: classification, tagging, routing, search filters, form filling, analytics. It usually starts as a small cleanup job ("normalise the categories") and grows into a mapping table of every odd value the model has produced, maintained by hand.
+
+The damage spreads beyond the request. One invented value ends up in your database, then in a report, then in a dropdown that other users click. Downstream code built on the assumption of a fixed set of values breaks in ways that are hard to trace back to a single model reply.
+
+## Example Scenario
+
+A recruiting platform uses a model to tag incoming job postings with a seniority level and a job family, which power the search filters candidates use.
+
+**Without the pattern.** The prompt lists the allowed values and asks the model to use them. Most postings come back clean. Over a month, a few come back with "Senior-ish", "Lead/Staff" and "Data & AI", a family that doesn't exist. They are stored as-is. "Data & AI" appears as a new option in the filter menu with eleven jobs in it, and candidates filtering by "Data" miss those jobs. Someone writes a mapping script; next month there are new odd values.
+
+**With the pattern.** The allowed values live in one spec that builds both the prompt and the validator. Each field in the model's JSON is checked against the spec. "Senior-ish" and "Data & AI" are not in the set, so they are dropped, not repaired, and the result records what was dropped. Those postings get no seniority tag and go to a small review queue, and the drop log shows the team which values the model keeps reaching for.
 
 ## How It Works
 

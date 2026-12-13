@@ -29,9 +29,20 @@ Coding agents and agent SDKs do this today (Claude Code's auto-compact, for exam
 
 ## The Problem It Solves
 
+
 An agent fixing a bug reads ten files, runs the tests five times and greps the codebase. That's 80k tokens of tool output, most of it no longer relevant. Without compaction, it either hits the window limit and fails, or becomes slow and expensive on every later step, and less accurate as the important early instructions get buried.
 
 Summarizing everything is the obvious fix and the wrong first move. It's slow (another model call), lossy, and it summarizes away recent reasoning the agent is still using.
+
+This affects any agent that runs for more than a handful of steps: coding agents, research agents, data-analysis agents, long support workflows. It shows up as soon as real tasks replace demo tasks. The failure is gradual, which makes it easy to miss: each step costs a little more, takes a little longer and is a little less focused, until the agent fails outright or quietly ignores a constraint from the start of the task. A user's "don't touch the public API" is exactly the kind of instruction that gets lost.
+
+## Example Scenario
+
+A team uses an internal coding agent to fix flaky tests. A developer asks it to fix one in the payments module, adding: "don't change any public function signatures".
+
+**Without the pattern.** The agent reads a dozen files, runs the test suite several times and greps for usages. Its context fills with test output and file contents. Near the window limit, the framework summarizes everything into a paragraph. The summary keeps "fixing a flaky payments test" but drops the constraint. The agent then changes a public function's signature to make the test pass, and the developer catches it in review an hour later.
+
+**With the pattern.** At 80% of the window, old tool results are cleared first: each test run and file read becomes a one-line stub, which frees most of the space. No summary is needed this time. Later, when a summary is needed, it uses fixed headings for goal, decisions, state and open items, and the developer's original request is kept verbatim. The constraint survives, and the agent fixes the test without touching public signatures.
 
 ## How It Works
 

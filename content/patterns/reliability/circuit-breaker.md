@@ -23,9 +23,20 @@ The LLM-specific part is the definition of "failure". An exception is a failure.
 
 ## The Problem It Solves
 
+
 When a provider has a bad hour, it usually doesn't refuse connections. Latency drifts from 2 seconds to 20. Some completions come back empty or cut off halfway. Rate-limit errors show up for a few percent of requests. Your HTTP health check stays green throughout.
 
 Without a breaker, every request keeps paying that cost until someone sees the latency graph and flips a feature flag by hand. Plain retry logic makes things worse: it multiplies load on a provider that is already struggling and stretches each user's wait.
+
+This matters as soon as an LLM call sits on a user-facing path and you have any alternative to send traffic to: a second provider, a smaller model, a cached answer, or a polite "try again shortly". Standard breakers from service meshes and HTTP libraries don't help much here, because they count connection errors and 5xx responses, and a degrading model provider mostly returns 200 OK. The cost of ignoring it is that every provider wobble becomes your outage, with slow, broken answers until a human notices.
+
+## Example Scenario
+
+A legal-tech startup's contract review tool sends each clause to a hosted model and shows a risk summary. It has a second provider configured, but switching is a manual feature flag.
+
+**Without the pattern.** One afternoon the primary provider starts degrading. Calls still return 200, but many take 30 seconds and some come back empty. The tool's retry logic tries each failed clause three times, so a 40-clause contract now takes minutes and some summaries are blank. Users refresh, adding more load. The on-call engineer is in a meeting; it is 50 minutes before someone sees the latency graph and flips the flag.
+
+**With the pattern.** The breaker counts slow and empty completions as failures. Within a couple of minutes the failure rate in its sliding window passes the threshold, and the breaker opens. New requests go straight to the second provider with no timeout wait. Every few minutes, a probe request checks the primary. Once probes succeed in a row, traffic moves back. Users see one slow contract, not an afternoon of them, and the on-call engineer gets an alert that the breaker opened and closed.
 
 ## How It Works
 

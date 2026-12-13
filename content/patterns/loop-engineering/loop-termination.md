@@ -28,12 +28,23 @@ Every exit that isn't success returns the best result seen so far and a reason. 
 
 ## The Problem It Solves
 
+
 Each signal alone fails in a predictable way:
 
 - **Only an iteration cap.** A loop stuck at step 3 burns all 20 iterations before stopping.
 - **Only a cost cap.** Many small, cheap steps never reach the cap and run for hours.
 - **Only a goal check.** You can't tell "stuck" from "slowly getting there" until something external kills the process.
 - **No logic at all.** A misread tool result becomes an unattended loop that runs until a worker timeout or a billing alert.
+
+Every team building agents writes some version of this, usually as a `max_iterations` constant added after the first runaway loop. It tends to be scattered: one check in the loop body, another in a timeout, a third in a billing alert. Each exit behaves differently, and most throw away the work done so far. The cost of ignoring it is runaway bills, users waiting on loops that will never finish, and failures that look like crashes instead of returning the partial work that was done.
+
+## Example Scenario
+
+An accounting firm uses an agent to reconcile bank statements against the ledger: it matches transactions, investigates differences and proposes adjusting entries.
+
+**Without the pattern.** The loop has a 50-iteration cap. On one client, the agent misreads a currency column and keeps trying to match the same three transactions. It uses all 50 iterations, about forty minutes, before stopping with an error, and the 200 transactions it did reconcile are thrown away. On another client, many tiny, cheap steps keep it running for hours without reaching the cost alert.
+
+**With the pattern.** After every step, one stop function checks, in order: is the reconciliation balanced? Is the run out of iterations, cost or time? Has progress stalled? The stuck client's loop is stopped as stalled after a few repeats, and returns the 200 reconciled transactions with "stalled on 3 transactions in EUR" as the reason. An accountant finishes those by hand in minutes. A client whose last discrepancy is resolved on the final allowed step is reported as a success, not a ceiling exit.
 
 ## How It Works
 

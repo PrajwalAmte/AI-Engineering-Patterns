@@ -24,9 +24,20 @@ It's black-box monitoring, as SRE teams have always done for dependencies, point
 
 ## The Problem It Solves
 
+
 Providers change things without announcing them. A model alias moves to a new snapshot, JSON mode starts adding a sentence before the object, tool calls stop filling an optional field, refusals rise for one category, a rate limit is lowered for your tier. Changelogs and status pages are late or silent on most of this.
 
 Your own dashboards show the symptoms (parse errors up, conversions down) but can't tell you the cause. During an incident, the first hour goes on finding out whether your last deploy or the provider broke it. Research has documented this drift directly: the same model name has behaved measurably differently a few months apart.
+
+Any team that depends on a hosted model through an alias, or on specific behaviors such as JSON output or tool calling, is exposed. It matters more as you add providers, because each changes on its own schedule. Without an independent signal, every provider change looks like a bug in your own code until proven otherwise, and the time to prove it comes out of an incident.
+
+## Example Scenario
+
+An e-commerce company uses a hosted model to turn supplier spreadsheets into product listings, using tool calls that must match a strict schema.
+
+**Without the pattern.** On a Thursday, listings start failing validation. The team's first assumption is their own deploy from Wednesday, so they spend two hours bisecting and rolling it back. Nothing changes. Eventually someone notices that tool calls now omit an optional `variant_group` field the pipeline quietly relied on. The provider's alias had moved to a new snapshot the night before. The changelog mentions it two days later.
+
+**With the pattern.** Every hour a fixed set of probes runs against each provider: JSON conformance, a tool call against the real listing schema, a benign request that should not be refused, and the rate-limit headers. Thursday's run shows the model ID returned by the API has changed and the tool-call dimension has dropped well below its baseline, while the team's own deploy hasn't touched anything the probes use. The alert names the provider and the dimension, and the fix starts within minutes.
 
 ## How It Works
 

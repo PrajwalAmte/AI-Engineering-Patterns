@@ -31,9 +31,20 @@ The essential detail is *where* the gate lives: in the code that executes tools,
 
 ## The Problem It Solves
 
+
 Agents make plausible mistakes with real consequences: the email goes to the wrong customer, the refund is 10× too large, the cleanup script deletes the wrong directory. And with tool output from the web or user content in context, the agent might not even be pursuing *your* goal ([Tool Output Firewall](../security-and-trust/tool-output-firewall.md)).
 
 Asking for approval on *everything* fails differently. People approve without reading after the twentieth prompt, so the gate becomes a formality. The goal is to ask rarely, for the actions that matter, and make each request easy to judge.
+
+This becomes urgent the moment an agent moves from drafting to doing: sending, paying, deleting, deploying, changing records. It's also where regulators, customers and your own legal team start asking who was responsible for a decision. A rule in the system prompt ("ask before sending email") doesn't answer that question, because it holds only as long as the model follows it. Without a real gate, the first expensive mistake is also the first time anyone learns how the agent was allowed to act.
+
+## Example Scenario
+
+A property-management company uses an agent to handle tenant requests: it can look up leases, schedule repairs, send emails and issue rent credits.
+
+**Without the pattern.** The prompt says "ask the manager before issuing credits". A tenant complains about a broken heater, and the agent, reasoning that the problem lasted a month, issues a full month's rent credit of $1,800 without asking. It also emails the repair schedule to a tenant with a similar name in another building. Both are discovered at month-end reconciliation.
+
+**With the pattern.** Every tool call goes through a gate in the execution layer. Reading leases is auto. Scheduling repairs and emailing tenants need approval when the recipient isn't the requester. Credits over $100 need approval; credits over $1,000 are forbidden for the agent. The $1,800 credit is blocked outright, and a $150 credit proposal shows the manager the amount, the tenant and the agent's reason. The manager edits it to $100 and approves. The misaddressed email is caught at approval.
 
 ## How It Works
 

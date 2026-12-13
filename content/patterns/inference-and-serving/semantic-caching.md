@@ -25,7 +25,20 @@ The idea is simple. The hard part is the edge cases: two questions that embed cl
 
 ## The Problem It Solves
 
-Exact-match caching barely helps with natural language. "What's your return policy?", "how do returns work" and "can I send this back?" are the same question, but they share no cache key. On support and FAQ-style workloads a large share of traffic is rephrasings of a small set of questions, and each one pays full model cost and latency.
+
+Exact-match caching barely helps with natural language. "What's your return policy?", "how do returns work" and "can I send this back?" are the same question, but they share no cache key. On support and FAQ-style workloads a large share of traffic is rephrasings of a small set of questions, and each one pays full model cost and full latency, often several seconds for an answer you have already generated hundreds of times.
+
+The teams that feel this most run customer-facing assistants with predictable topics: retail support, HR and IT helpdesks, product documentation bots. Their traffic spikes around the same events (a sale, a policy change, an outage), so the repeated questions all arrive at once, exactly when rate limits and latency matter most.
+
+The naive fix, caching on loose similarity, has its own cost. "Can I return shoes?" and "can I return swimwear?" look alike to an embedding model but may have different answers, and a cached answer can go stale the day the policy changes. Ignoring the problem wastes money; solving it carelessly gives wrong answers quickly.
+
+## Example Scenario
+
+An online clothing store runs a support assistant. During a sale weekend, a large share of questions are some version of "how do returns work?"
+
+**Without the pattern.** Each rephrasing calls the model with the full returns policy in context. Latency climbs as the provider gets busy, and the assistant starts timing out at peak hour. The team adds an exact-match cache, but almost nothing hits it, because customers never phrase things the same way twice.
+
+**With the pattern.** Queries are embedded and compared with cached questions under the same tenant and system prompt. "Can I send this back?" matches "how do returns work?" above the threshold, so the stored answer comes back instantly. Swimwear has a separate rule, so a stricter threshold keeps that question from matching the general one. On Monday the returns window changes from 30 to 14 days. Every cached answer built from the returns policy document is evicted by the ingestion pipeline, so nobody is told the old window.
 
 ## How It Works
 

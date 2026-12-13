@@ -63,16 +63,17 @@ Valid status values: `proposed`, `emerging`, `validated-in-production`.
 ### Required Sections (in order)
 
 1. **What It Is** — One paragraph. Plain language.
-2. **The Problem It Solves** — What breaks or costs too much without this pattern.
-3. **How It Works** — Step-by-step mechanism. Diagrams where useful.
-4. **When to Use It** — Specific conditions and workload types.
-5. **When NOT to Use It** — Explicit anti-use-cases. This section is mandatory.
-6. **Trade-offs** — 2-4 honest trade-offs. No pattern is free.
-7. **Failure Modes** — How the pattern breaks even when implemented correctly, and what to do about it.
-8. **Implementation Example** — One or two sentences, the `pytest` command, and the synced example block. Never hand-written code that isn't tested.
-9. **Tool Landscape** — Which tools implement or support this pattern (vendor-neutral).
-10. **Related Patterns** — Relative links to other pattern files, e.g. `[Guardrails](../security-and-trust/guardrails.md)`.
-11. **Further Reading** — 2-4 primary references (papers, official docs, first-hand engineering posts). Every link must be one you have opened. No affiliate links.
+2. **The Problem It Solves** — Who runs into this, at what stage or scale, what breaks or costs too much, and what it costs to ignore. About 150–200 words. Don't explain the solution here.
+3. **Example Scenario** — A short, concrete story (about 120–200 words) in three beats: the setting (a team and product), what goes wrong without the pattern, and the same moment with it. Illustrative only: no real company presented as having the incident, no invented statistics. Where possible, use the same domain and names as the runnable example.
+4. **How It Works** — Step-by-step mechanism. Diagrams where useful.
+5. **When to Use It** — Specific conditions and workload types.
+6. **When NOT to Use It** — Explicit anti-use-cases. This section is mandatory.
+7. **Trade-offs** — 2-4 honest trade-offs. No pattern is free.
+8. **Failure Modes** — How the pattern breaks even when implemented correctly, and what to do about it.
+9. **Implementation Example** — One or two sentences, the `pytest` command, and the synced example block. Never hand-written code that isn't tested.
+10. **Tool Landscape** — Which tools implement or support this pattern (vendor-neutral).
+11. **Related Patterns** — Relative links to other pattern files, e.g. `[Guardrails](../security-and-trust/guardrails.md)`.
+12. **Further Reading** — 2-4 primary references (papers, official docs, first-hand engineering posts). Every link must be one you have opened. No affiliate links.
 
 ## Quality Bar
 

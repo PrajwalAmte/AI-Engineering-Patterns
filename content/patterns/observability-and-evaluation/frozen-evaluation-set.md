@@ -22,7 +22,20 @@ An evaluation set that is sealed once: the cases (ids, texts and labels), the de
 
 ## The Problem It Solves
 
+
 A test set stops measuring generalisation as soon as it influences decisions. You look at the failures, fix the rules or the prompt to handle them, retune a threshold, and score again. The number goes up, and some of that gain is just fitting the test set. It gets worse quietly: fixes designed from the failing cases, labels reused as training data, thresholds nudged "just once". The research literature has measured this effect even on large public benchmarks (see below).
+
+Small teams are most exposed, because their eval set is small and the same people build the system and maintain the set. The pressure peaks before a launch or a review, when everyone wants the number to go up. Nobody intends to cheat; each change looks reasonable on its own.
+
+The cost arrives in production. The model that scored best on a reused set is not necessarily the best model, and the reported number overstates how well the system will do on data it has never seen. When the gap shows up, there is no clean measurement left to explain it.
+
+## Example Scenario
+
+A fintech team builds a classifier that flags suspicious transactions for review, and keeps 400 labelled cases as a test set.
+
+**Without the pattern.** Every week someone looks at the misclassified cases and adjusts a rule or the prompt to catch them. Twice, a borderline label is changed after discussion, both times in the model's favour. The threshold moves from 0.7 to 0.62 "to balance precision and recall". Six months in, the test score has climbed steadily, and the team reports it to the risk committee. In production, the share of genuinely suspicious transactions caught is noticeably lower than the test score said, and nobody can say how much of the gain was real.
+
+**With the pattern.** Before tuning starts, the 400 cases, their labels and the 0.7 threshold are frozen with a fingerprint, and a leak check confirms none appear in the training data. Day-to-day tuning uses a separate development set. The frozen set has a looks budget of one score per release. When someone tries to relabel a case or change the threshold, scoring fails with `TamperedAfterFreeze`. The number reported to the committee is lower, and it matches production.
 
 ## How It Works
 

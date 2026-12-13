@@ -24,9 +24,20 @@ Pretraining pipelines have deduplicated web data at this level for years. The RA
 
 ## The Problem It Solves
 
+
 Real knowledge bases repeat themselves. The password reset steps are in the wiki, the FAQ, the onboarding guide and three old support macros. Each is worded slightly differently, and all of them are indexed.
 
 When a user asks how to reset their password, four of your five retrieval slots go to the same answer. The fifth, which held the SSO caveat that actually applied to this user, never makes it in. Redundant chunks don't just waste tokens. They push out the different information the model needed.
+
+This gets worse with the age and size of the knowledge base, and with every new source you connect: a help centre, then a wiki, then old ticket macros. Exact-match deduplication doesn't help, because the copies were rewritten, not copied. The usual workaround, raising k, costs tokens on every query and still lets the duplicates crowd the top. And the copies drift apart over time, so the index ends up holding several slightly different versions of the truth.
+
+## Example Scenario
+
+A company's IT helpdesk assistant indexes the internal wiki, the help centre and years of support macros.
+
+**Without the pattern.** An employee on the single-sign-on setup asks how to reset their password. The top five chunks are the wiki page, the help-centre article and three macros, all explaining the self-service reset link. The SSO caveat ("if you sign in with SSO, reset through the identity portal instead") ranks sixth and is never seen. The assistant sends the employee to a reset page that doesn't apply to them. They raise a ticket.
+
+**With the pattern.** Before indexing, chunks are embedded and grouped above a high similarity threshold. The five reset explanations become one canonical chunk, the help-centre article, chosen as the most authoritative and newest, with a merge map recording the four it replaced. Two macros that look alike but list different link expiry times are not merged, because their numbers differ. Now the top five holds the reset steps, the SSO caveat and three other distinct, relevant chunks.
 
 ## How It Works
 

@@ -24,9 +24,20 @@ It's the [Model Router](../inference-and-serving/model-router.md) idea applied t
 
 ## The Problem It Solves
 
+
 "Retrieve 20 chunks, just to be safe" is expensive in two ways. Every request pays for 20 chunks of input tokens, even "what are your opening hours?", which the first chunk answers. And more context isn't neutral: irrelevant chunks dilute attention, so answers to easy questions can get *worse* with more context.
 
 But some questions really do need many chunks. A single fixed `k` is wrong for most traffic in one direction or the other.
+
+Teams usually set `k` once, early, by trying a few questions, and then raise it every time someone reports a missing detail. The value only ever goes up, because nobody reports an answer that was fine but expensive. Over time, the easy majority of traffic carries the context cost of the hardest questions. At high volume this is often one of the largest line items in a RAG system's bill, and it adds latency to every request. Cutting `k` across the board brings the missing-detail complaints straight back.
+
+## Example Scenario
+
+A hotel chain's guest assistant answers questions from a knowledge base of property guides, policies and local information.
+
+**Without the pattern.** The assistant always retrieves 15 chunks, a number reached after complaints about incomplete answers to complex questions like "can I bring my dog, and is there a pet fee at the beach property?". Most questions are "what time is breakfast?" or "is there parking?", which the first chunk answers. Every one of them still pays for 15 chunks, and a few breakfast answers get muddled by details from other properties' guides.
+
+**With the pattern.** The first tier sends two chunks with an instruction to reply exactly `INSUFFICIENT_CONTEXT` if the answer isn't there. Breakfast and parking questions are answered at tier one. The pet question returns the sentinel, so the second tier retrieves eight chunks, and the answer covers both the policy and the beach property's fee. Logs show which tier answered each question, and the team checks weekly that most traffic still stops at the first tier.
 
 ## How It Works
 

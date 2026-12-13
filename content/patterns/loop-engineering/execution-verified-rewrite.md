@@ -24,9 +24,20 @@ It's the [Maker–Verifier Split](maker-verifier-split.md) with the strongest po
 
 ## The Problem It Solves
 
+
 Models are good at proposing optimizations: turn the correlated subquery into a join, pre-aggregate, vectorize the loop. They're also confidently wrong in ways that look right. An inner join that silently drops customers with no orders is faster *and* returns different results. A "cleaner" function changes an edge case. Reviewing every suggestion by hand defeats the purpose, and accepting the model's own claim that "this is equivalent" is how a performance fix becomes a data bug.
 
 Speed claims have the same problem. One lucky timing run makes a slower query look faster.
+
+This shows up for data teams with slow reports, engineers working through performance backlogs, and anyone trying to automate refactoring at scale. The first few model suggestions are checked carefully; by the twentieth, review has become a glance, and a wrong rewrite slips through. Such bugs are expensive because the output looks plausible: a revenue report that is slightly lower, a dashboard missing a few accounts, noticed weeks later.
+
+## Example Scenario
+
+An analytics team has a nightly revenue-by-customer query that takes eight minutes. They ask a model to make it faster.
+
+**Without the pattern.** The model rewrites a correlated subquery as an inner join and says the result is equivalent. It runs in two minutes. An engineer glances at it, times it once, and ships it. Three weeks later, finance notices the customer count in the report has dropped: customers with no orders this month disappeared, because the inner join drops them. Several board-pack charts have to be redone.
+
+**With the pattern.** Each candidate runs against a fixed test dataset that includes customers with no orders, nulls and duplicates. The inner-join version produces a different result fingerprint, so it is rejected, and "different result: rows missing" goes back to the model. The next proposal uses a left join with pre-aggregation. It matches the original's output exactly, and the median of five runs is clearly faster than the current best. It is accepted. Every attempt and verdict is logged with the change.
 
 ## How It Works
 

@@ -24,9 +24,20 @@ The pattern is easy to build and easy to fool yourself with. Most of this page i
 
 ## The Problem It Solves
 
+
 Quality regresses quietly. A prompt tweak, a model upgrade or a retrieval change makes answers slightly worse, and nothing throws an error. Exact-match tests can't grade "was this helpful and correct?". Humans can, but not for 500 cases on every pull request, or for 1% of daily traffic.
 
 A judge sits between those options. It's not as reliable as a careful human, but it's consistent, fast and cheap enough to run all the time, as long as you've measured *how* unreliable it is.
+
+Teams usually reach for a judge once they change prompts or models often enough that manual review becomes the bottleneck. The danger is the opposite of the original problem: a judge produces a number for everything, and numbers feel objective. An uncalibrated judge can prefer longer answers, prefer whichever answer it read first, or reward confident wrong answers, and the team then optimises toward its biases. The cost of skipping calibration is shipping regressions with a green dashboard.
+
+## Example Scenario
+
+A recipe app's assistant suggests substitutions and answers cooking questions. The team wants to switch to a newer model and needs to know whether answers get better or worse.
+
+**Without the pattern.** An engineer asks a judge model "which answer is better?" for 300 pairs, always showing the current model's answer first. The new model wins narrowly, and it is shipped. Users then complain that answers have become long and padded. Looking back, the judge preferred longer answers, and its first-position bias made the comparison closer than it was. Nobody had checked the judge against a human.
+
+**With the pattern.** The team writes a rubric with concrete levels ("4 = correct, safe substitution, under 80 words") and says length is not quality. Two people label 100 examples, and the judge's within-one agreement with them is measured first. Each pair is judged in both orders; when the verdict flips, it counts as a tie. On that basis the new model wins on correctness but loses on concision. The team tightens the prompt, reruns, and ships a version that wins on both.
 
 ## How It Works
 

@@ -24,9 +24,20 @@ Every chunk in the index carries an *effective date*: when its content became tr
 
 ## The Problem It Solves
 
+
 Embedding similarity has no notion of time. The pricing page from 2024 and the one from last week are almost the same text, so they score almost the same, and the older one sometimes wins. The model then states the old price confidently, because nothing in the prompt says it might be out of date.
 
 It gets worse when both versions are retrieved. The model sees "refunds within 30 days" and "refunds within 14 days" with nothing to choose between them, and either picks one or blends them into something neither page says.
+
+This hits any team whose corpus changes: pricing, policies, product docs with versions, HR handbooks, news. It usually appears a few months after launch, once the index holds several generations of the same documents. Re-indexing doesn't fix it unless old versions are removed, and teams rarely know which chunks are old, because the index only recorded when each page was crawled. The cost is answers that were correct once, stated as if they are correct now.
+
+## Example Scenario
+
+A bank's internal assistant helps branch staff answer customer questions about fees and policies, using an index of policy PDFs going back several years.
+
+**Without the pattern.** In April the overdraft fee changes. The new PDF is indexed, but the old one is still there, with nearly identical wording. A customer asks a staff member about the fee; the assistant retrieves both chunks and answers with the old amount, because the older document happened to rank first. Another staff member gets an answer that averages the two. The customer is charged the new fee and complains that they were told otherwise.
+
+**With the pattern.** Each chunk carries the date its policy took effect and a `doc_key` linking versions of the same policy. At query time only the newest version of each policy is kept, so the old overdraft chunk never reaches the prompt. Because the question is about current fees, recency is blended into the ranking. The chunk enters the prompt as "As of 1 April: …", and the answer says "As of 1 April, the overdraft fee is…", so staff can see how current it is.
 
 ## How It Works
 

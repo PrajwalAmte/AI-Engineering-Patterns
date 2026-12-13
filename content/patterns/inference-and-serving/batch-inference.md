@@ -22,7 +22,20 @@ Most model providers offer a batch endpoint. You submit thousands of requests in
 
 ## The Problem It Solves
 
-A surprising share of LLM spend is work nobody watches in real time: nightly ticket classification, backfilling embeddings or summaries over a corpus, running an eval suite, bulk extraction from documents. Teams usually run it through the same synchronous API as the chat feature. That means full price, rate limits shared with interactive traffic, and a home-made loop of retries and sleeps that falls over at item 40,000 and starts again from zero.
+
+A surprising share of LLM spend is work nobody watches in real time: nightly ticket classification, backfilling embeddings or summaries over a corpus, running an eval suite, bulk extraction from documents. It usually starts small, as a script someone runs by hand, and grows until it is a scheduled job touching hundreds of thousands of items.
+
+Teams almost always run it through the same synchronous API as the chat feature, because that client already exists. That has three costs. You pay full price for work that could wait an hour. The job shares rate limits with interactive traffic, so a big backfill makes the chat feature slow or throws 429s at real users. And the job itself is a home-made loop of retries and sleeps with no checkpoint, so it falls over at item 40,000 and starts again from zero, paying for the first 40,000 twice.
+
+Ignoring it is cheap at first and expensive later: the bill grows with the corpus, and every rerun after a crash or a deploy is paid in full.
+
+## Example Scenario
+
+A support platform tags every closed ticket with a topic and a sentiment score each night, so the product team's dashboards are ready by morning. The job started at a few hundred tickets. A year later it is 120,000 a night.
+
+**Without the pattern.** The job loops over tickets and calls the same chat endpoint the live assistant uses. Around 2 a.m. it starts hitting rate limits, and so do the few overnight users talking to the assistant. A deploy restarts the worker at ticket 70,000; with no checkpoint it starts from the beginning, finishes after the team arrives, and the dashboards are half empty for standup. The night's cost is roughly one and a half times what the work should have cost.
+
+**With the pattern.** The nightly job submits tickets in batch jobs keyed by ticket ID, at the batch discount and on a separate quota. Finished IDs are checkpointed. When the deploy restarts the worker, it resubmits only the 50,000 tickets that are not done. Expired requests are retried in the next batch, results are matched by ID, and the dashboards are ready before anyone logs in.
 
 ## How It Works
 

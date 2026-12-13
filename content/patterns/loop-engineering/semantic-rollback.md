@@ -25,12 +25,23 @@ A multi-step agent workflow (plan → fetch → analyze → write) is run as nam
 
 ## The Problem It Solves
 
+
 Long agent workflows fail partway through, and the two default reactions are both bad:
 
 - **Restart from scratch** and throw away three good steps of research because step four timed out.
 - **Continue with corrupt state:** step four returned an empty or wrong result, steps five to eight build on it, and the final report is fluent nonsense.
 
 A third problem is subtler: a failed attempt often leaves partial writes in the shared state, such as a half-downloaded file or a scratch variable. Retrying on top of that debris causes new failures that have nothing to do with the original one.
+
+This hits any workflow with several dependent steps that call models or external tools: research pipelines, report generation, data processing, multi-step agent tasks. The longer and more expensive the workflow, the more both defaults hurt, since restarting wastes the most and silent corruption travels furthest. Plain retry logic doesn't solve it, because it retries without restoring state and without checking whether the step's output makes sense.
+
+## Example Scenario
+
+An investment research firm runs a nightly workflow per company: fetch filings, extract financials, analyse the trends, write a two-page brief for analysts.
+
+**Without the pattern.** One night, the extraction step for a company returns an empty revenue table because the filing's PDF layout changed. The workflow continues. The analysis step reasons over missing numbers and the brief confidently says revenue "declined sharply". An analyst forwards it to a client before noticing. On another night, the analysis step times out and the whole workflow restarts, fetching and extracting forty filings again.
+
+**With the pattern.** Each step has a validator, and the extraction step must return a non-empty revenue table with a plausible total. The empty table fails validation. The workflow restores the checkpoint from after the fetch step and retries extraction with the attempt number, and the second attempt switches to the filing's alternative table format, which succeeds. When a step fails three times, the workflow stops with the last good state and names the failed step, so the morning brief says "financials unavailable", not something invented.
 
 ## How It Works
 

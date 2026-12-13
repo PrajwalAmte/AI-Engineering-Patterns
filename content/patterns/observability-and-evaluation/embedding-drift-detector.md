@@ -27,6 +27,7 @@ The first number is context. The second predicts bad answers, so it gets the tig
 
 ## The Problem It Solves
 
+
 RAG fails quietly. Retrieval always returns *something*, and the model always writes fluent text from it. Consider what happens when:
 
 - A new feature launches and users ask about webhooks, which the docs index doesn't cover yet.
@@ -34,6 +35,16 @@ RAG fails quietly. Retrieval always returns *something*, and the model always wr
 - A content migration drops a whole section of the knowledge base.
 
 In each case answers get worse, and the first alert you get is a user complaint. Embedding-level signals show up hours or days earlier.
+
+This matters for any team running retrieval in production, and more so once the product is changing quickly, with launches, content moves and dependency upgrades every month. Standard monitoring covers latency, errors and cost, none of which move when retrieval starts finding worse matches. Answer-quality evals help, but they run on a fixed set of old questions, and drift is precisely about new ones. Without a signal at the embedding level, the gap between "something changed" and "we noticed" is measured in support tickets.
+
+## Example Scenario
+
+A project-management SaaS has a help assistant built on its documentation. In March the company launches an automation builder.
+
+**Without the pattern.** Users start asking how to trigger automations from webhooks. The docs for the new feature are still in draft, so retrieval returns the nearest thing it has: old pages about email notifications and integrations. The assistant answers fluently and wrongly. Nothing on the dashboards changes: latency, error rate and cost are all normal. Two weeks later a support lead notices a run of tickets that say "the assistant told me to…" and traces them back.
+
+**With the pattern.** The detector compares a rolling window of recent queries with a baseline from February. Two days after launch, the centroid has moved, and, more importantly, the mean similarity between queries and their best-matching documents has dropped below its alert threshold. The alert goes to the docs owner with sample queries attached, most of them about webhooks. The automation docs are published that week, and alignment recovers.
 
 ## How It Works
 

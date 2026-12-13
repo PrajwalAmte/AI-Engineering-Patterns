@@ -23,7 +23,20 @@ A small layer in front of several models, each with its own daily and per-minute
 
 ## The Problem It Solves
 
-Free tiers and capped budgets turn every model call into a scarce resource. Without a pool, features fail one at a time in confusing ways: a 429 from one model takes down a feature while another model sits idle; a background job quietly eats the allowance an interactive request needed; and once the quota is gone the user sees a generic error with no hint of when to try again.
+
+Free tiers and capped budgets turn every model call into a scarce resource. This is the normal situation for side projects, student and hobby apps, internal tools on a fixed budget, and early startups living on provider credits. It also applies to bigger teams with contract caps per model.
+
+Without a pool, features fail one at a time in confusing ways. A 429 from one model takes down a feature while another model sits idle with plenty of allowance. A background job quietly eats the daily allowance that an interactive request needed later in the day. Retries against a model that has run out make things worse, burning per-minute slots on calls that can't succeed. And once the quota is gone, the user sees a generic error with no hint of when to try again, so they retry immediately, or leave.
+
+The cost of ignoring it is an app that works in the morning and breaks every afternoon, and that you can't reason about, because nothing records how much allowance each model has left.
+
+## Example Scenario
+
+A student builds a study app that turns lecture notes into flashcards and answers questions about them. It runs on free tiers from two providers: a strong model with a small daily allowance and a lighter model with a much larger one.
+
+**Without the pattern.** Every request goes to the strong model. A nightly job that regenerates flashcards for all users runs at midnight and uses most of the day's allowance. By mid-morning the strong model returns 429s, and the question feature shows "Something went wrong" to everyone, while the lighter model's allowance sits untouched. Users retry, which only adds to the errors.
+
+**With the pattern.** The pool knows each model's daily and per-minute limits. The nightly flashcard job is marked bulk, so it uses the lighter model first and never touches the strong one. Questions are marked quality, so they try the strong model first and fall back to the lighter one when it is busy or spent. When both are exhausted, the app shows "Daily limit reached, resets at 05:30" instead of a generic error.
 
 ## How It Works
 

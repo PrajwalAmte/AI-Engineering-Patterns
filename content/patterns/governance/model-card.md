@@ -25,11 +25,22 @@ Model cards come from Mitchell et al. (2019): a short, standard document describ
 
 ## The Problem It Solves
 
+
 Ask a team "what is this assistant *not* supposed to do?", "when was it last evaluated?" or "which model version is in production?" and you often get three different answers, or none. Then:
 
 - A product manager launches it to a use case it was never evaluated for.
 - An auditor or enterprise customer asks for documentation, and someone spends a week reconstructing it.
 - A model alias changes underneath you, and the "evaluation results" on the wiki describe a model that's no longer running.
+
+This catches up with teams when an LLM feature moves from experiment to something customers depend on, and especially when they sell to enterprises or operate in regulated areas, where documentation is part of the purchase or the audit. The knowledge exists, but it's spread across people's heads, old slide decks and a wiki page last edited at launch. The cost is decisions made on stale information, and a scramble every time someone outside the team asks how the system works.
+
+## Example Scenario
+
+A company sells an AI meeting-notes product to businesses. Its summarizer uses a hosted model, a prompt and a speaker-identification step.
+
+**Without the pattern.** A large prospect's security team sends a questionnaire: intended use, known limitations, evaluation results, model version. The wiki page says the summarizer was evaluated on English meetings last spring. Since then, the model alias has moved twice and the prompt has changed. Nobody knows whether the evaluation still holds, and sales wants to add "supports Spanish", which was never tested. An engineer spends a week rebuilding the answers.
+
+**With the pattern.** The model card lives in the repository as data: owner, pinned model version, prompt version, intended uses, out-of-scope uses ("medical or legal transcription"), limitations ("English only; accuracy drops with more than six speakers") and evaluation results with dates. CI fails if the evals are older than the last model or prompt change. The questionnaire is answered from the rendered card in an afternoon, and "Spanish" stays off the sales sheet because the card lists it as untested.
 
 ## How It Works
 

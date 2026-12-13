@@ -32,7 +32,8 @@ To use a pattern with a real model, pass your client where the example takes `ll
 | Section | What you get |
 |---|---|
 | What It Is | The idea in a paragraph, and where it came from if it isn't new |
-| The Problem It Solves | A concrete scenario of what goes wrong without it |
+| The Problem It Solves | Who hits it, when, and what it costs to ignore |
+| Example Scenario | A short story: one team, the failure without the pattern, the same moment with it |
 | How It Works | A diagram and the steps |
 | When to Use It | The conditions where it pays off |
 | **When NOT to Use It** | The cases where it's the wrong tool. Read this first. |

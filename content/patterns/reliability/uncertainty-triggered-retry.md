@@ -24,9 +24,20 @@ Retries usually react to errors. This one reacts to answers that came back with 
 
 ## The Problem It Solves
 
+
 Some bad answers announce themselves. A small model says "I'm not sure, it might be X", or returns JSON with half the required fields empty, or produces a sentence where every token was a low-probability pick. The API call succeeded, so no error handler fires, and the answer goes straight to the user.
 
 You could send everything to the strongest model, but that's the expensive fix. Most answers from the cheap model are fine, and this pattern pays for the strong model only on the ones that aren't.
+
+This problem shows up as soon as a team uses a smaller model to save cost or latency, for extraction, classification or short answers. Error handling and retries are already in place, but they only fire on exceptions and status codes. Unsure answers pass straight through, and they tend to cluster on exactly the hard inputs where a wrong answer costs most. Without a check, the cheaper model's savings are partly paid back in bad outputs that someone downstream has to catch.
+
+## Example Scenario
+
+An insurance company extracts structured details from claim emails: policy number, incident date, claim type and estimated amount. A small, fast model handles the volume.
+
+**Without the pattern.** Most emails are routine and extracted well. A customer writes a long, rambling email about a burst pipe with two possible dates. The model returns JSON with `incident_date` empty and `claim_type` as "possibly water damage or flood". The call succeeded, so the record goes into the claims system as-is. A handler later finds a claim with no date and the wrong category, and has to read the email from scratch.
+
+**With the pattern.** Each extraction is scored. Empty required fields and hedging words push this one over the threshold, so it is retried once with a stronger model and a prompt that asks it to choose between dates and explain why. The retry returns a complete record. On another email the retry is still unsure, so the record goes in flagged "needs review" with the reason, and a handler checks it first, instead of finding it by accident.
 
 ## How It Works
 

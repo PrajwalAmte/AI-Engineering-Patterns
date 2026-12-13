@@ -24,9 +24,20 @@ Rerankers are widely used. The emerging part is treating the reranker's score as
 
 ## The Problem It Solves
 
+
 Vector search always returns k results, however bad the best match is. Ask a support bot about parental leave when the knowledge base has no leave policy, and it will still get five chunks: perhaps a holiday calendar, a benefits FAQ and an office address. The model then does what it's told and answers from those, producing something plausible and wrong.
 
 Ambiguity causes the same problem. "Python memory model" pulls in chunks about the language, the style guide and, in a broad enough corpus, the snake. Each irrelevant chunk takes up tokens and gives the model something to get confused by.
+
+Every RAG system has this problem, and it gets worse as the product's audience widens beyond what the corpus covers. Prompts that say "only answer from the context" help less than people hope, because the weak chunks *are* the context. The cost is the worst kind of error: a confident answer to a question the system had no information about, which users only discover by acting on it.
+
+## Example Scenario
+
+An HR team launches an internal assistant over the employee handbook, benefits guides and office FAQs. The handbook has no section on sabbaticals.
+
+**Without the pattern.** An employee asks "how long a sabbatical can I take after five years?" Retrieval returns the five nearest chunks: the annual leave policy, the long-service award, the unpaid leave form and two holiday calendars. The model, told to answer from the context, combines them into "after five years you can take up to four weeks of sabbatical leave". It sounds official. The employee books travel, then learns from HR that there is no sabbatical policy.
+
+**With the pattern.** A reranker scores each retrieved chunk against the question. The best chunk, about unpaid leave, scores low; nothing clears the absolute threshold. The gate returns nothing, and the assistant replies: "I couldn't find a sabbatical policy in the handbook. HR can tell you what's possible." The same day, the gate's abstain log shows twelve sabbatical questions, and HR adds a section.
 
 ## How It Works
 

@@ -24,6 +24,7 @@ The provider does the caching. The pattern is on your side: assemble every promp
 
 ## The Problem It Solves
 
+
 A typical assistant sends the same few thousand tokens on every request: tool definitions, a long system prompt, few-shot examples, maybe a policy document. On an agent loop, it resends the whole conversation every turn. Without caching you pay full price for those tokens every time, and the bill grows roughly with the square of conversation length.
 
 Teams turn caching on, and often it doesn't work, quietly. The cache is an exact prefix match, so any of these near the top defeats it:
@@ -32,7 +33,15 @@ Teams turn caching on, and often it doesn't work, quietly. The cache is an exact
 - Tool definitions serialized from a dict or set whose order isn't fixed.
 - JSON with unsorted keys, or a user's name interpolated into the system prompt.
 
-Every request still succeeds. The only symptom is a bill that never went down.
+Every request still succeeds. The only symptom is a bill that never went down. And a cache that worked last month can break silently when someone adds a timestamp to the prompt for debugging. Without measuring hit rates, nobody notices until finance asks why costs rose.
+
+## Example Scenario
+
+A legal research assistant sends a 6,000-token system prompt, including citation rules and a dozen tool definitions, with every request. The team enables prompt caching to cut cost.
+
+**Without the pattern.** The monthly bill barely changes. Nobody knows why, because every request succeeds. Weeks later, an engineer reads the prompt assembly code: the system prompt begins with "Today is {date}, user: {name}", and tools are built from a dictionary whose order varies between server processes. Every request has a different prefix, so the cache never hits. The engineer who added the date line did so to fix an unrelated bug about deadlines.
+
+**With the pattern.** Prompts are assembled in order of stability: tools sorted by name, then a frozen system prompt with no interpolation, then a context block with the date and user details, then the conversation. A lint check in CI fails if anything variable appears in the cached prefix. In production, the cached-token share is tracked per request. When a later change adds a timestamp near the top, the hit rate drops on the dashboard the same day, and the change is reverted.
 
 ## How It Works
 

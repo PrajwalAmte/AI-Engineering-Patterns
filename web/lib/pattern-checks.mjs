@@ -24,6 +24,7 @@ export const STATUSES = ['proposed', 'emerging', 'validated-in-production']
 export const REQUIRED_SECTIONS = [
   'What It Is',
   'The Problem It Solves',
+  'Example Scenario',
   'How It Works',
   'When to Use It',
   'When NOT to Use It',
@@ -203,7 +204,7 @@ export function checkPattern(source, ctx = { existingTitles: [] }) {
   const found = sections(body)
   const headings = found.map((s) => s.heading)
   const missing = REQUIRED_SECTIONS.filter((h) => !headings.includes(h))
-  add('sections-present', 'Has all 11 required sections', missing.length === 0, `Missing: ${missing.map((h) => `"## ${h}"`).join(', ')}.`)
+  add('sections-present', 'Has all 12 required sections', missing.length === 0, `Missing: ${missing.map((h) => `"## ${h}"`).join(', ')}.`)
 
   if (missing.length === 0) {
     const order = REQUIRED_SECTIONS.map((h) => headings.indexOf(h))

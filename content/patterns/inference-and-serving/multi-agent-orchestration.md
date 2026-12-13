@@ -24,9 +24,20 @@ This is the "manager-as-tool" shape: workers are function calls, and control alw
 
 ## The Problem It Solves
 
-A single agent working on a broad task, say "compare these six vendors on security, pricing and integration", fills its context with search results and tool output long before it's finished. Early findings get pushed out or summarized away, and the agent loses track of what it already covered.
+
+A single agent working on a broad task, say "compare these six vendors on security, pricing and integration", fills its context with search results and tool output long before it's finished. Early findings get pushed out or summarized away, and the agent loses track of what it already covered. The final answer is thorough on the first two vendors and thin on the last four, and nothing in the output tells you so.
+
+This shows up as soon as tasks are wide rather than deep: research, due diligence, competitive analysis, auditing a large codebase. Making the context window bigger delays the problem but doesn't remove it; models still attend less to the middle of a very long context, and every step pays to re-read everything before it. The work is also slow, because a single agent does independent subtasks one after another.
 
 Splitting the work gives each subtask its own full context and lets independent subtasks run at the same time. Anthropic's write-up of its Research feature reports that this beat a single agent on breadth-heavy queries. The same write-up is candid that it costs many times the tokens.
+
+## Example Scenario
+
+A procurement team uses an internal assistant to shortlist vendors. A request comes in: compare six observability vendors on security certifications, pricing model and integrations with the company's stack.
+
+**Without the pattern.** One agent searches, reads pricing pages and security docs, and keeps everything in one context. By the fifth vendor its context is full of raw HTML and earlier search results. It summarizes old turns to make room, losing the detail that vendor two lacks a certification the company requires. The report recommends vendor two. Someone on the security team catches it a week later.
+
+**With the pattern.** An orchestrator plans six subtasks, one per vendor, each with the same three questions and a "not your job: other vendors, recommendations" line. Six workers run in parallel, each with a clean context, and each returns a short structured finding. The orchestrator sees that vendor two is missing the certification, asks one follow-up worker to confirm it, and writes a comparison that is equally detailed for all six. The run costs more tokens, and finishes sooner.
 
 ## How It Works
 

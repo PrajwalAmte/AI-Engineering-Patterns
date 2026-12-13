@@ -24,12 +24,23 @@ None of this is new. It's what job queues have always needed. LLM work makes the
 
 ## The Problem It Solves
 
+
 A naive worker loop fails in predictable ways once it has real traffic:
 
 - **Double processing.** Two consumers (a Redis pop and a "stale job" DB poll, or two replicas) both read `status == "queued"` and both start the job. You pay twice and write two results.
 - **Lost jobs.** A worker is killed mid-job by a deploy, the OOM killer or a spot reclaim. The job stays "processing" forever, and the user's page spins.
 - **Infinite retries.** One document that crashes the parser crashes every worker that picks it up, all night.
 - **Stale overwrites.** A slow worker whose job was already handed to someone else finishes late and overwrites the fresh result.
+
+Teams meet these the week they move from one worker to several, or start deploying during business hours. LLM jobs make each failure expensive: a duplicate is a paid model run, a lost job is a user staring at a spinner, and a poison document can burn through a day's budget on retries.
+
+## Example Scenario
+
+A medical-records startup lets clinics upload scanned referral letters. Each upload becomes a background job that extracts patient details and a summary, which takes about a minute per document.
+
+**Without the pattern.** Workers poll for `status = 'queued'`, read the row, then set it to processing. With three replicas, two workers sometimes grab the same letter, so the clinic is billed twice and sees two summaries. A Tuesday deploy kills a worker mid-job; the letter stays "processing" until a clinic calls support the next morning. One corrupt PDF crashes the parser, goes back on the queue, and crashes every worker that touches it, all night.
+
+**With the pattern.** A worker claims a job with one conditional update, so only one can win. Each claim has a lease; the watchdog re-queues the job killed by the deploy within minutes, and another worker finishes it. The corrupt PDF fails three times and goes to a dead-letter state with its error, and the clinic sees "We couldn't read this file". When a slow worker finishes a job that was already reassigned, its result is rejected because its claim is out of date.
 
 ## How It Works
 

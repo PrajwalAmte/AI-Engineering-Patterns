@@ -23,9 +23,20 @@ For LLMs, the "second replica" is usually another provider or region serving a c
 
 ## The Problem It Solves
 
+
 LLM latency has a long tail. Most requests to a given model finish in a few seconds, but a small share sit in a provider's queue, land on a cold or overloaded replica, or stall partway through the stream. Users never complain about the median. They remember the time the assistant spun for 30 seconds.
 
 A timeout-and-retry approach makes the slow requests slower still: you wait out the timeout, *then* start again. Hedging starts the second attempt while the first is still running, so the user waits for whichever finishes first.
+
+The teams that feel this are those where latency is part of the product: autocomplete, voice assistants, live chat, anything a user watches in real time. At small scale the tail is a curiosity. At large scale it is a steady fraction of your users having a bad experience every hour, and it often accounts for most of the "the app feels slow" complaints even when average latency looks fine. Scaling up your own infrastructure doesn't touch it, because the tail lives in the provider.
+
+## Example Scenario
+
+A customer-support platform offers agents a "suggest reply" button that drafts a response to the open ticket. Agents use it dozens of times an hour.
+
+**Without the pattern.** Most suggestions arrive in two or three seconds. A few times an hour, one takes 25 seconds, because the request landed in a busy queue. The client times out at 20 seconds and retries, so the agent waits nearly a minute. Agents decide the button is unreliable and stop using it, which is what the product team sees in the usage numbers.
+
+**With the pattern.** The client tracks the primary provider's recent latencies, and its p95 is about four seconds. A request that hasn't returned by then is sent again to a second provider serving a comparable model. Whichever acceptable answer arrives first is shown, and the other stream is closed. The 25-second case now takes about six seconds. Only a small share of requests ever hedge, so the extra spend is small, and suggestions never write anything, so a duplicate call is harmless.
 
 ## How It Works
 

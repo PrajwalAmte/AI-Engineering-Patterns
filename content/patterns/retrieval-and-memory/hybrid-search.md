@@ -24,13 +24,24 @@ If you're building RAG and haven't decided on a retriever, this is the sensible 
 
 ## The Problem It Solves
 
+
 Each retriever fails on a different kind of query.
 
 Embeddings are bad at exact strings. A support engineer pastes `E-4012` and the vector search returns documents about payment errors in general, maybe including `E-4013`, because to an embedding model those look almost identical. The same goes for SKUs, function names, version numbers and people's names.
 
 Keyword search is bad at paraphrase. "Authentication issues" won't match a page titled "Resolving login failures" because they share no words.
 
-Real traffic contains both kinds of query, often from the same user in the same session.
+Real traffic contains both kinds of query, often from the same user in the same session. Most teams start with whichever retriever their first tutorial used, usually vectors, and then patch the failures one by one: a regex for error codes, a synonym list for common phrasings. Each patch fixes a complaint and adds a special case.
+
+The cost of ignoring it is a retriever that is good on demos and unreliable on the queries experts actually type, which are full of identifiers. Those are often the users whose trust you most need.
+
+## Example Scenario
+
+A developer-tools company runs a docs assistant for its API. Questions range from "how do I paginate results?" to "what does error E-4012 mean?"
+
+**Without the pattern.** The index is vector-only. A user pastes `E-4012: idempotency key reused` and gets back a general page about payment errors and the page for `E-4013`, which embeds almost identically. The assistant explains the wrong error with confidence. The team adds keyword search as a fallback "when vector results look bad", but nobody can define "look bad", so the fallback rarely triggers.
+
+**With the pattern.** Every query goes to both a BM25 index and the vector index. For the error code, BM25 ranks the exact `E-4012` page first; the vector list ranks it lower but still includes it. Reciprocal Rank Fusion puts it at the top of the merged list. For "my login keeps failing", BM25 finds little, but vector search finds "Resolving authentication failures", and fusion keeps it. One retriever covers both kinds of question without special cases.
 
 ## How It Works
 

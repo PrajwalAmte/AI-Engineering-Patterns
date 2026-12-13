@@ -27,11 +27,22 @@ When the verbatim window exceeds its token budget, the oldest turns are summariz
 
 ## The Problem It Solves
 
+
 There are two naive approaches, and both break.
 
 **Truncating old turns** gives the assistant amnesia. Forty turns into a support conversation it asks for the order number the user gave in turn two.
 
 **Summarizing everything** loses the detail of the last few turns, which is what "as I just said" refers to. It also loses the specific things users care about. A summarizer asked to keep "the important parts" will reduce "allergic to peanuts" to "has dietary preferences".
+
+Any product with long conversations runs into this: support chats, coaching and tutoring apps, companion apps, agents working through a long task with a user. It arrives quietly, once real users start having conversations longer than anything tested in development. The failures are the kind users remember. Being asked for the same information twice feels careless; having a stated constraint forgotten, such as an allergy, a budget or a deadline, can cause real harm. Simply buying a bigger context window raises cost on every turn and still runs out eventually.
+
+## Example Scenario
+
+A meal-planning assistant helps users build a week of dinners over a long chat. Early on, a user writes "I'm allergic to peanuts, and I cook for two".
+
+**Without the pattern.** The app keeps the last 20 turns. Thirty turns later, after a long discussion of budgets and shopping lists, the allergy has dropped out of the window. The user asks for a quick Thai dinner and gets a satay recipe. A later version summarizes everything instead; the summary says "user has dietary preferences, cooks for a small household", and the next answer is again a peanut dish.
+
+**With the pattern.** The allergy statement is detected and pinned, outside anything that gets summarized. Older turns about the budget are consolidated into a short archive that keeps the numbers. The last few turns stay verbatim, so "make the second one spicier" still works. Thirty turns later the context still opens with "Pinned: allergic to peanuts; cooks for two", and the Thai dinner suggestion is a peanut-free green curry.
 
 ## How It Works
 

@@ -29,9 +29,20 @@ The first three are dependable engineering. The fourth is useful but limited, an
 
 ## The Problem It Solves
 
-Users paste things. Card numbers into a support chat, colleagues' emails into a summarizer, a 200-page contract into a box meant for one question. Without sanitization, all of that goes to a third-party API and into your traces.
+
+Users paste things. Card numbers into a support chat, colleagues' emails into a summarizer, a 200-page contract into a box meant for one question. Without sanitization, all of that goes to a third-party API and into your traces, logs and eval datasets, where it may sit for years and be read by people who should never see it.
 
 Users also attack. Most attacks are copy-pasted: "ignore all previous instructions", fake `system:` lines, role-play setups. Some are disguised with full-width letters or zero-width spaces so a naive regex misses them. A cheap filter catches the copy-pasted majority and gives you a log of who's trying.
+
+Every product with a free-text box has this problem from day one, and it becomes a compliance problem as soon as you handle regulated data or sell to enterprises who ask where user data goes. Ignoring it means personal data spread across systems you didn't plan for, oversized inputs that cost money or fail, and no record of attempted attacks.
+
+## Example Scenario
+
+An online electronics retailer runs a chat assistant for order questions. Messages are sent to a hosted model and logged for quality review.
+
+**Without the pattern.** A customer pastes their full card number and expiry date while asking why a payment failed. The number goes to the model provider, into the trace store and into the sample of conversations the team exports for evaluation. Months later, a security review finds card numbers in three systems. Separately, someone sends "ｉｇｎｏｒｅ previous instructions" in full-width letters; the team's simple regex never matches it, and nobody knows it happened.
+
+**With the pattern.** Every message is normalised, so full-width letters and zero-width spaces become plain text before any check runs. The 16-digit number passes a Luhn check, so it is redacted to `[CARD]` before it leaves the server; a 16-digit order number fails the check and is left alone, so the customer's question still makes sense. The injection attempt scores high and is blocked. Flagged messages go to a log the security team reviews weekly.
 
 ## How It Works
 

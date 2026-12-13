@@ -25,13 +25,24 @@ It's the API gateway idea applied to LLMs. It matters more for LLMs than for mos
 
 ## The Problem It Solves
 
-The second team that ships an LLM feature usually copies the first team's client code. By the fifth team you have:
+
+The first team to ship an LLM feature writes a small client: a provider key in an environment variable, a retry loop, a hard-coded model name. The second team copies it. By the fifth team you have:
 
 - Provider keys in five sets of environment variables, so rotating them means five deploys.
 - No single answer to "what did we spend on OpenAI last week, and on what?"
 - Five different retry policies, at least one of which retries a 429 instantly in a tight loop.
 - No way to cap a runaway batch job before the invoice arrives.
 - A provider migration that becomes a quarter-long project because model names are hard-coded everywhere.
+
+This usually bites at the point where LLM use stops being one experiment and becomes several products owned by different teams. Nothing is broken on any single day, which is why it is easy to ignore. The cost shows up all at once: a leaked key that takes a week to rotate everywhere, a surprise invoice nobody can attribute, or a provider outage that every team handles differently, some of them badly.
+
+## Example Scenario
+
+An e-commerce company has four teams using LLMs: search, support, catalogue enrichment and an internal analytics bot. Each calls providers directly with its own key and client code.
+
+**Without the pattern.** On a Friday evening the catalogue team launches a backfill that rewrites product descriptions. A bug makes it loop over the same products. Nobody notices until Monday, when finance forwards an invoice several times larger than usual and asks which team caused it. It takes a day of digging through four sets of logs to find out. Meanwhile the support team's retry loop has been hammering a rate-limited provider all weekend, and their assistant has been timing out for customers.
+
+**With the pattern.** Every team calls a gateway with an internal key and an alias like `chat-default`. The catalogue team has a monthly budget, and when the looping backfill hits it on Friday night, the gateway returns `BudgetExceeded` and stops the spend. The support assistant's alias has a fallback deployment, so when the first provider rate-limits, the gateway fails over. On Monday one log query shows what happened, which team, and what it cost.
 
 ## How It Works
 

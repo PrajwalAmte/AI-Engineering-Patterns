@@ -28,9 +28,20 @@ The verifier never sees the maker's reasoning. If repeated rejections pile up, o
 
 ## The Problem It Solves
 
+
 When the same agent produces and approves its work, it approves its own blind spots. A coding agent that misread the spec writes a patch and then "reviews" it with the same misreading. A research agent stops when *it* feels confident, which isn't the same as the research being sufficient. Studies of self-correction find models often can't fix their own reasoning errors without an external signal.
 
 From the outside, an agent's "done" can't be checked unless something independent checks it.
+
+This matters as soon as an agent's output is used without a person reading every line: generated code, data transformations, reports, structured records. Teams often add a "now review your work" step to the same prompt, which feels like verification but repeats the original reasoning. The cost is work that passes its own review and fails in use, with nothing in the logs to say where the check should have caught it.
+
+## Example Scenario
+
+An insurance company uses an agent to turn new policy rules, written by underwriters in plain English, into validation code for its quoting system.
+
+**Without the pattern.** An underwriter writes "drivers under 25 with fewer than two years' licence history need manual review". The agent misreads it as "or", writes the rule, then reviews its own code against its own interpretation and approves it. The rule ships and sends far too many quotes to manual review. Underwriters complain about the queue for a week before someone reads the code.
+
+**With the pattern.** Acceptance criteria are written from the underwriter's text first, as test cases: a 23-year-old with three years' history passes; a 23-year-old with one year goes to review. The verifier runs the tests and sees only the code and the criteria, never the agent's explanation. The first version fails two cases, and the verifier returns them as concrete issues. The maker fixes the logic, the tests pass, and the rule ships. Had it failed three times, the case would have gone to an underwriter.
 
 ## How It Works
 

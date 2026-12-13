@@ -25,13 +25,24 @@ It's the after-the-fact counterpart of the [Retrieval Quality Gate](retrieval-qu
 
 ## The Problem It Solves
 
+
 Good retrieval doesn't guarantee a grounded answer. With the right pricing page in context, a model will still sometimes:
 
 - Get a number wrong ("$59" when the page says "$49"). This is the most damaging case, because the sentence reads exactly like a correct one.
 - Add a plausible detail from its training data ("includes a dedicated account manager").
 - Cite source 2 for something that is only in source 1.
 
-Users can't tell which sentences came from the sources and which didn't. In legal, medical, financial or policy answers, one invented sentence ruins an otherwise correct answer.
+Users can't tell which sentences came from the sources and which didn't, and a citation marker makes a wrong sentence look more trustworthy, not less. Teams usually discover the problem after launch, from a customer who quotes the assistant back to them, because offline evals check whether the answer is roughly right, not whether every sentence is supported.
+
+In legal, medical, financial or policy answers, one invented sentence ruins an otherwise correct answer, and can create a real obligation: a promised refund, a quoted price, a compliance claim. The cost of ignoring it grows with how much people rely on the assistant.
+
+## Example Scenario
+
+A SaaS company's sales assistant answers questions from prospects using the pricing page, the plan comparison table and the security FAQ.
+
+**Without the pattern.** A prospect asks what the Team plan includes. The assistant retrieves the right pricing chunk and answers well, except that it says the plan costs $59 per seat (the page says $49) and adds "a dedicated account manager", which only Enterprise has. Both sentences carry a citation to the pricing page. The prospect screenshots the answer and asks sales to honour the account manager. Nobody on the team knew the assistant said it until then.
+
+**With the pattern.** After generation, each factual sentence is checked against the passages that were in the prompt. The $59 sentence fails the strict number rule, because no passage contains 59. The account-manager sentence finds no supporting passage. Under the team's policy for pricing questions, both are sent back for one rewrite with a note on what was unsupported. The second draft says $49 and drops the account manager, and every remaining sentence carries a citation that actually supports it.
 
 ## How It Works
 

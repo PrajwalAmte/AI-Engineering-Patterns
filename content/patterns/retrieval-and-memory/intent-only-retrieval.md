@@ -22,7 +22,20 @@ A search design where the language model reads the question and returns filters,
 
 ## The Problem It Solves
 
-If a model writes the answer to "quiet hill station near here in May", it can mention a place that doesn't exist, or one that exists but is closed, or one that doesn't fit. Grounding checks reduce this, but only if you retrieved the right items first. Intent-only retrieval removes the failure at its source: a result can only be a row in your database.
+
+If a model writes the answer to "quiet hill station near here in May", it can mention a place that doesn't exist, or one that exists but is closed, or one that doesn't fit the question at all. In a recommendation, booking or shopping product, that isn't a small quality issue: the user acts on the answer, travels there, or tries to buy it.
+
+This problem belongs to anyone with a catalogue: travel listings, products, properties, courses, job postings, restaurants. These teams usually add an LLM to make search conversational, and the natural first design is to retrieve some items and let the model write a friendly answer around them. The model then fills gaps from its training data, and the answer mixes real items with plausible invented ones.
+
+Grounding checks reduce this, but only if you retrieved the right items first, and they add a second model call to police the first. Intent-only retrieval removes the failure at its source: a result can only be a row in your database.
+
+## Example Scenario
+
+A regional travel app lets people search stays in plain language. A user types "quiet hill station near Pune for a long weekend in May, under 4,000 a night".
+
+**Without the pattern.** The app retrieves a few listings and asks the model to write a reply. The model writes a warm paragraph recommending three places. Two are real listings. The third is a hill station the model knows from training data, with no listings in the app, and it quotes a price. The user spends ten minutes trying to book it before giving up and writing a one-star review.
+
+**With the pattern.** The model receives the list of fields and values the catalogue actually has, and returns only `{"region": "western-ghats", "vibe": "quiet", "max_price": 4000, "month": "may"}`. Code validates the filters, queries the listings table, and shows the matching rows. Every result is bookable. When a later user asks for "somewhere with snow in May near Pune", nothing matches, and the app says so instead of inventing a place.
 
 ## How It Works
 

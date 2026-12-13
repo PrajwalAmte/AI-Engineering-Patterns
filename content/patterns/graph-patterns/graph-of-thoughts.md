@@ -24,9 +24,20 @@ The orchestrating *program* decides the graph's shape: how many branches, which 
 
 ## The Problem It Solves
 
+
 Some tasks have the property that different attempts get different parts right. One draft sorts the first half correctly, another the second half. One plan handles the edge cases and another has the better structure. Picking the single best attempt throws away the other attempts' good parts. Asking the model to "try again" throws away all of them.
 
 Aggregation keeps them. That's the specific gap this pattern fills, and if your task doesn't have that property, a simpler pattern will do.
+
+Tasks with this shape include planning and scheduling with many constraints, merging documents or summaries, writing code that must satisfy several independent tests, and structured design problems. Teams usually try sampling several answers and picking the best by vote or score. That helps when one attempt is fully right; it fails when every attempt is partly right and none satisfies everything. The cost of ignoring it is paying for several good attempts and keeping only one of them.
+
+## Example Scenario
+
+A university's timetabling team uses a model to draft exam schedules that must satisfy room capacities, staff availability and "no student has two exams on the same day".
+
+**Without the pattern.** The tool generates five candidate schedules and keeps the one with the fewest violations. One candidate gets the room capacities perfect but has clashes for joint-honours students. Another avoids all student clashes but double-books two rooms. The "best" candidate still has six violations, and asking the model to try again produces new schedules with different problems. Staff end up fixing it by hand.
+
+**With the pattern.** The program generates five candidates and scores each with a checker that counts violations by type. It keeps the top three and asks the model to merge them, saying which candidate handled rooms well and which handled student clashes well. The merged schedule is scored, refined for the two remaining violations, and scored again. It reaches zero violations within the call budget, and the result comes with its lineage, so staff can see which parts came from which draft.
 
 ## How It Works
 

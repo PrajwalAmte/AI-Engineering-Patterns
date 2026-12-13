@@ -24,7 +24,20 @@ Users are hashed into stable buckets, so each person sees one version throughout
 
 ## The Problem It Solves
 
+
 Prompts are usually edited in a dashboard or a config file and take effect for everyone at once. "Small" edits ("be more concise", "always cite sources") regularly have large effects. Answers can get longer, refusals rise, JSON breaks for one input shape, or a safety behavior disappears. Offline evals catch some of this. Real traffic catches the rest, and without a canary, all your users are the canary.
+
+This hits teams once prompts change often and are edited by more people than the original author: product managers, support leads, prompt engineers. Code has review, staged rollouts and rollback; the prompt, which shapes every answer, often has none of these. When something goes wrong, it's hard even to tell which prompt version a given user saw, so complaints can't be tied to a change.
+
+The cost of ignoring it is that every prompt edit is a full production release without a safety net, and the first sign of a bad change is a wave of complaints.
+
+## Example Scenario
+
+A language-learning app's tutor assistant corrects learners' sentences and explains grammar. A product manager edits the prompt to "be more encouraging and concise".
+
+**Without the pattern.** The edit goes live for everyone. Within hours, the tutor starts skipping corrections for small mistakes because it is "being encouraging", and its JSON for the mistake-highlighting feature breaks on long sentences, so highlights disappear. Support tickets arrive overnight. The team rolls back by hand the next morning, but can't say exactly which users saw the new version.
+
+**With the pattern.** The new prompt is a versioned release. Users are hashed into stable buckets, and the new version goes to 1% first. Metrics are compared with the baseline over the same hours: correction rate, JSON error rate, judge scores and tokens per reply. Within an hour at 1%, the JSON error rate breaches its tolerance and the rollout rolls back automatically. The product manager fixes the instruction, and the second attempt moves through 5%, 25% and 50% to everyone.
 
 ## How It Works
 

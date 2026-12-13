@@ -28,9 +28,20 @@ Lessons accumulate in a small episodic memory for the rest of the run. Each new 
 
 ## The Problem It Solves
 
+
 "Try again" without structure gives near-identical retries. The model has no record of *what* went wrong, so attempt three fails the same test as attempt one with different variable names. Each retry costs as much as the first and teaches nothing.
 
 Giving it the full transcript of failures is too much. It wastes context, and the model fixates on details. A distilled lesson is the useful middle ground.
+
+This applies to any task with a clear pass or fail check where first attempts often fail: code against tests, queries against expected results, structured output against a schema, puzzles and constraint problems. Teams usually start with a plain retry loop because it's one line of code. It looks like it works, since retries sometimes pass by chance, but the pass rate barely improves after the second attempt and the cost grows with every retry. Without a record of lessons, there's also nothing for a human to read when the loop finally gives up.
+
+## Example Scenario
+
+A data platform lets analysts describe a transformation in plain English, and an agent writes the SQL, checked against a few expected output rows.
+
+**Without the pattern.** An analyst asks for "monthly active users, counting a user once per month even if they log in from several devices". The agent's first query counts devices. The test fails, the loop says "try again", and the second query counts devices with different aliases. The third does the same. After five attempts the loop gives up with no explanation, and the analyst writes the query themselves.
+
+**With the pattern.** After the first failure, a separate reflection call reads the test output and writes one lesson: "Count distinct user_id per month, not device rows." The second attempt reads the lesson and passes. On a harder request, two attempts produce the same lesson twice, so the loop stops instead of retrying, and returns the best attempt and its lessons. The analyst can see exactly what went wrong.
 
 ## How It Works
 

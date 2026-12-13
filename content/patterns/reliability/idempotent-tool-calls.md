@@ -23,6 +23,7 @@ Idempotency keys, the standard way payment and messaging APIs make retries safe,
 
 ## The Problem It Solves
 
+
 Agent systems repeat themselves far more than ordinary services do:
 
 - The tool call times out after the email was actually sent. The model sees an error and calls `send_email` again.
@@ -30,7 +31,17 @@ Agent systems repeat themselves far more than ordinary services do:
 - [Semantic Rollback](../loop-engineering/semantic-rollback.md) retries a failed step, and the step includes a payment.
 - The model, unsure whether something worked, simply does it again "to be safe".
 
-Each of these is harmless for reads and costly for writes: a customer gets three refund emails, a card is charged twice, a ticket is filed four times. The model can't prevent this. It has no reliable memory of what actually happened outside its context.
+Each of these is harmless for reads and costly for writes: a customer gets three refund emails, a card is charged twice, a ticket is filed four times. The model can't prevent this. It has no reliable memory of what actually happened outside its context, and a prompt line saying "never repeat an action" doesn't survive a process restart.
+
+This becomes urgent the moment an agent gets its first tool that sends, charges, books or writes. Duplicates are rare in testing and common in production, where timeouts, deploys and retries happen every day.
+
+## Example Scenario
+
+An airline's customer-service agent can look up bookings, issue refunds and send confirmation emails.
+
+**Without the pattern.** A customer asks for a refund on a cancelled flight. The agent calls `issue_refund`. The payment provider processes it, but the response is slow and the tool call times out. The model sees an error and calls `issue_refund` again, which succeeds. Then the worker is restarted by a deploy, the run replays from its last checkpoint, and the confirmation email goes out a second time. The customer receives two refunds and two emails; finance spends a week reclaiming the duplicate.
+
+**With the pattern.** Each refund call gets a key built from the run ID, the tool name and the canonical arguments (booking reference, amount). The executor records "started" before calling the provider and passes the same key to the provider's idempotency header. The retry after the timeout finds the record; the provider also recognises the key and returns the original refund, not a new one. After the restart, the email call finds a "done" record and returns the stored receipt. One refund, one email.
 
 ## How It Works
 

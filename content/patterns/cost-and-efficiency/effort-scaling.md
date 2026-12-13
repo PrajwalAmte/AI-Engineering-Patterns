@@ -24,11 +24,22 @@ Before an agent starts, classify the task into an effort tier, such as *lookup*,
 
 ## The Problem It Solves
 
+
 Agents are bad at judging effort. Ask a capable research agent "what's our PTO policy?" and it may run twelve searches, spawn sub-agents and write 800 words. Anthropic's write-up of its multi-agent research system names this as an early failure mode: simple queries got far more agents than they needed.
 
 The opposite also happens. A real research question gets a three-search, one-paragraph answer because the agent decided it was done too early.
 
 Prompt instructions ("use fewer tools for simple questions") help a little. A budget the runtime enforces helps a lot.
+
+This matters once an agent serves a mixed workload, which is almost always the case after launch: some users ask lookups, others ask for real analysis. The cost is double. Over-spending on easy tasks inflates the bill and makes simple answers slow and wordy. Under-spending on hard tasks produces shallow answers that users stop trusting. Without per-task budgets and logs, you can't tell which is happening, only that cost per request keeps drifting.
+
+## Example Scenario
+
+A consulting firm's internal research agent answers staff questions using the intranet, past project files and the web.
+
+**Without the pattern.** An analyst asks "who is the partner for the retail practice?". The agent runs a dozen searches, spawns three sub-agents to check different sources and writes a page about the practice's history. It takes two minutes and costs as much as a real research task. The same afternoon, someone asks for an overview of European battery-recycling regulation, and the agent stops after three searches with a thin paragraph.
+
+**With the pattern.** A cheap classifier assigns each question a tier before the agent starts. The partner question is a lookup: small model, three tool calls, no sub-agents, a short answer. It returns in seconds. The regulation question is research: the larger model, up to forty tool calls and four sub-agents, and the agent is told its budget. When the lookup tier's tool budget runs out, the next call raises and the agent answers with what it has. Monthly, predicted and actual effort are compared, and the classifier is adjusted.
 
 ## How It Works
 

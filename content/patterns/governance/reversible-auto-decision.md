@@ -22,7 +22,20 @@ An automation policy for model-assisted decisions (merge or keep apart, approve 
 
 ## The Problem It Solves
 
+
 Reviewing everything by hand doesn't scale, and the queue grows until nobody reads it. Automating everything is fast until the first wrong decision, and then there is no way to find the others or to take them back. Teams end up choosing between a backlog and a risk. This pattern makes the choice smaller: automate only where the system is clearly sure, and make being wrong cheap.
+
+The situation is common wherever a model scores cases at volume: duplicate records, content moderation, fraud flags, expense approvals, catalogue matching. It usually starts with full manual review, and the queue grows faster than the team. The pressure then is to automate in one step, with a single threshold and no record of why each decision was made.
+
+The cost of getting it wrong is lopsided. A mistaken automatic decision may be found weeks later, and by then it has been copied into other systems, and the other decisions made by the same rule are mixed in with good ones.
+
+## Example Scenario
+
+A healthcare network merges duplicate patient records from different clinics. A model scores each pair of records for how likely they are to be the same person.
+
+**Without the pattern.** At first every pair is reviewed by staff, and the queue grows to thousands. The team then sets one threshold and merges everything above it automatically. A month later, a doctor finds that two patients with the same name and birth year, who are different people, were merged into one record. Nobody can tell how many other merges came from the same weak rule, and unmerging means rebuilding the records by hand.
+
+**With the pattern.** Pairs above a high threshold are merged automatically, pairs below a low threshold are kept apart, and the middle goes to staff. Two independent scores that disagree also go to staff. Every automatic merge is written to a ledger with the rule that made it. When the doctor finds the bad merge, one call restores both records exactly, and the pair is barred from automatic merging. The ledger shows which rule made it, so the team raises that threshold.
 
 ## How It Works
 
