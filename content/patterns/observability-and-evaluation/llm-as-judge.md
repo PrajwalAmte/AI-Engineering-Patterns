@@ -10,7 +10,7 @@ related:
   - Span-Level Tracing
 example: examples/observability_and_evaluation/llm_as_judge.py
 contributors: ["@PrajwalAmte"]
-last_updated: "2026-11"
+last_updated: "2026-12"
 description: Use a model to grade outputs against a concrete rubric. Run comparisons in both orders and check the judge against human labels before trusting its scores.
 sidebar:
   order: 2
@@ -85,6 +85,8 @@ flowchart TD
 **Score inflation.** Every response scores 3 or 4, so the metric can't separate a good release from a bad one. Include known-bad answers in the calibration set. If the judge rates them 3, the rubric is too vague.
 
 **Judging the wrong thing.** The judge rewards confident, polished, well-formatted answers that are wrong. Give it a reference answer or the source documents for factual questions. For pure grounding, use a dedicated [Grounding Verifier](../retrieval-and-memory/grounding-verifier.md).
+
+**Right score, wrong question.** The judge applies the rubric faithfully, but the rubric doesn't describe what users actually need, so scores climb while the product doesn't improve. Machine-checked maths has the same gap: a proof assistant verifies every step against the formal statement, not whether that statement says what the mathematicians meant. Keep the rubric short enough for a domain expert to audit, check it against real user complaints rather than only against labelled examples, and review it whenever the product's goal changes. A [Frozen Evaluation Set](../observability-and-evaluation/frozen-evaluation-set.md) built from those complaints keeps the rubric honest.
 
 **Silent judge drift.** The judge model is upgraded behind an alias and scores shift by half a point. The dashboard calls it a quality change. Pin the judge model version, and re-run calibration whenever you change it.
 

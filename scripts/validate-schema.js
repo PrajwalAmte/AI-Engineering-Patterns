@@ -1,7 +1,7 @@
 import { execSync } from 'node:child_process'
 import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { checkPattern } from '../web/lib/pattern-checks.mjs'
+import { checkPattern, normalizeTitle as normalize } from '../web/lib/pattern-checks.mjs'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const APP = resolve(ROOT, 'web')
@@ -28,9 +28,6 @@ const guides = load('guides')
 const caseStudies = load('caseStudies')
 console.log(`\n${patterns.length} pattern(s) indexed.\n`)
 
-// Must stay in sync with resolveRelated() in web/lib/patterns.ts.
-const normalize = (s) =>
-  s.toLowerCase().replace(/[–—]/g, '-').replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, ' ').trim()
 const titles = new Map(patterns.map((p) => [normalize(p.title), p]))
 
 const routes = new Set(['/', '/patterns/', '/guides/', '/case-studies/', '/graph/', '/contribute/'])

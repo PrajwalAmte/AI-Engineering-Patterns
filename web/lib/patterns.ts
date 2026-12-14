@@ -67,16 +67,9 @@ export function getPatternBySlug(slug: string) {
   return patterns.find((p) => p.slug === slug)
 }
 
-// Must stay in sync with normalize() in scripts/validate-schema.js, which
-// fails the build when a related name matches no title.
-export function normalizeTitle(s: string) {
-  return s
-    .toLowerCase()
-    .replace(/[–—]/g, '-')
-    .replace(/[^a-z0-9\s-]/g, '')
-    .replace(/\s+/g, ' ')
-    .trim()
-}
+// One implementation, shared with the /contribute checks and scripts/validate-schema.js.
+import { normalizeTitle } from './pattern-checks.mjs'
+export { normalizeTitle }
 
 // Resolves related pattern titles from frontmatter to pattern objects.
 export function resolveRelated(names: string[]) {

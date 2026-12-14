@@ -5,7 +5,8 @@
 
 import { parse as parseYaml } from 'yaml'
 
-export const PILLARS = [
+// The single list of pillars and statuses: web/velite.config.ts imports these too.
+export const PILLARS = /** @type {const} */ ([
   'inference-and-serving',
   'data-patterns',
   'reliability',
@@ -16,9 +17,9 @@ export const PILLARS = [
   'governance',
   'graph-patterns',
   'loop-engineering',
-]
+])
 
-export const STATUSES = ['proposed', 'emerging', 'validated-in-production']
+export const STATUSES = /** @type {const} */ (['proposed', 'emerging', 'validated-in-production'])
 
 // CONTRIBUTING.md, "Required Sections (in order)".
 // First line of every Example Scenario, so readers know the story is made up.
@@ -54,7 +55,7 @@ const UNSAFE_HTML = [
   [/\]\(\s*javascript:|(?:href|src)\s*=\s*["']?\s*javascript:/i, 'a javascript: URL'],
 ]
 
-// Must stay in sync with normalizeTitle() in web/lib/patterns.ts.
+// The one title normaliser: web/lib/patterns.ts and scripts/validate-schema.js import it.
 export function normalizeTitle(s) {
   return String(s)
     .toLowerCase()
