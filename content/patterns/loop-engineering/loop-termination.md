@@ -8,6 +8,7 @@ related:
   - Maker–Verifier Split
   - Effort Scaling
   - Semantic Rollback
+  - Review Backpressure
 example: examples/loop_engineering/loop_termination.py
 contributors: ["@PrajwalAmte"]
 last_updated: "2026-11"
@@ -167,6 +168,7 @@ def run_loop(
 - [Maker–Verifier Split](maker-verifier-split.md) makes the goal check trustworthy.
 - [Effort Scaling](../cost-and-efficiency/effort-scaling.md) sets ceilings based on what the task deserves.
 - [Semantic Rollback](semantic-rollback.md) handles failures *inside* the loop without restarting it.
+- [Review Backpressure](review-backpressure.md) decides whether the next run may start while earlier output is still waiting for review.
 
 ## Further Reading
 

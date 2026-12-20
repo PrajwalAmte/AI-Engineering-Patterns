@@ -8,6 +8,7 @@ related:
   - Tool Output Firewall
   - Human-in-the-Loop
   - Span-Level Tracing
+  - Scoped Agent Credentials
 example: examples/security_and_trust/guardrails.py
 contributors: ["@PrajwalAmte"]
 last_updated: "2026-11"
@@ -227,6 +228,7 @@ def leaks_system_prompt(secret_marker: str) -> Callable[[str], Verdict]:
 - [Tool Output Firewall](tool-output-firewall.md) guards what comes *back* from tools. The tool policy here guards what goes *out*.
 - [Human-in-the-Loop](../governance/human-in-the-loop.md) is what "needs approval" connects to.
 - [Span-Level Tracing](../observability-and-evaluation/span-level-tracing.md) is where guardrail verdicts should end up.
+- [Scoped Agent Credentials](scoped-agent-credentials.md) removes capabilities before guardrails have to judge them: least privilege, enforced per run.
 
 ## Further Reading
 

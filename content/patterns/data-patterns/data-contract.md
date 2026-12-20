@@ -7,6 +7,7 @@ related:
   - Semantic Deduplication
   - Retrieval Freshness Watermark
   - Embedding Drift Detector
+  - Dataset Provenance Manifest
 example: examples/data_patterns/data_contract.py
 contributors: ["@PrajwalAmte"]
 last_updated: "2026-11"
@@ -207,6 +208,7 @@ def ingest(rows: list[dict], contract: Contract, now: datetime) -> IngestResult:
 - [Semantic Deduplication](semantic-deduplication.md) runs right after a batch passes its contract and before indexing.
 - [Retrieval Freshness Watermark](../retrieval-and-memory/retrieval-freshness-watermark.md) needs reliable effective dates, and the contract is where you require them.
 - [Embedding Drift Detector](../observability-and-evaluation/embedding-drift-detector.md) catches the drift a contract can't express.
+- [Dataset Provenance Manifest](dataset-provenance-manifest.md) checks whether you may use a dataset at all, and for what.
 
 ## Further Reading
 

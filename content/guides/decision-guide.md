@@ -3,7 +3,7 @@ title: Decision Guide
 description: Start from the problem you have today and find the two or three patterns worth reading first.
 ---
 
-Nobody needs all 50 patterns. Find the problem that sounds most like yours below, read the patterns it points to, and run their examples. Each one is a single `pytest` command.
+Nobody needs all 53 patterns. Find the problem that sounds most like yours below, read the patterns it points to, and run their examples. Each one is a single `pytest` command.
 
 ## "Our LLM bill is too high"
 
@@ -72,12 +72,15 @@ When agents start doing real work unattended:
 - **You want the model to optimize code or queries without breaking them** → [Execution-Verified Rewrite](../patterns/loop-engineering/execution-verified-rewrite.md)
 - **One agent's context isn't enough for the task** → [Multi-Agent Orchestration](../patterns/inference-and-serving/multi-agent-orchestration.md) (read its "When NOT to use it" first)
 - **Partial answers from different attempts could be combined** → [Graph of Thoughts](../patterns/graph-patterns/graph-of-thoughts.md)
+- **Scheduled agents open PRs or drafts faster than anyone can review them** → [Review Backpressure](../patterns/loop-engineering/review-backpressure.md)
 
 ## "Security or compliance is asking questions"
 
 - **Prompt injection, PII in prompts** → [Input Sanitization](../patterns/security-and-trust/input-sanitization.md). Read its honest limits, then [Guardrails](../patterns/security-and-trust/guardrails.md).
 - **"What is this system for, and how was it tested?"** → [Model Card](../patterns/governance/model-card.md)
 - **"Who approved that action?"** → [Human-in-the-Loop](../patterns/governance/human-in-the-loop.md)
+- **"What is the worst this agent could do?" and the answer is "anything our service account can"** → [Scoped Agent Credentials](../patterns/security-and-trust/scoped-agent-credentials.md)
+- **"What was this model trained on, and were we allowed to use it?"** → [Dataset Provenance Manifest](../patterns/data-patterns/dataset-provenance-manifest.md)
 - **Too many decisions for a person to review, too risky to automate blindly** → [Reversible Auto-Decision](../patterns/governance/reversible-auto-decision.md)
 - **The model fills forms or records that a person owns** → [Suggest–Edit–Commit](../patterns/governance/suggest-edit-commit.md): an editable draft, and every correction becomes a quality metric
 - **Model output feeds code (filters, routing, database fields)** → [Closed-Vocabulary Output](../patterns/security-and-trust/closed-vocabulary-output.md)
