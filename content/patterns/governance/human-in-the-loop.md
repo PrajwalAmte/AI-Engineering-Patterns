@@ -9,6 +9,7 @@ related:
   - Model Card
   - Effort Scaling
   - Suggest–Edit–Commit
+  - Oversight Fire Drill
 example: examples/governance/human_in_the_loop.py
 contributors: ["@PrajwalAmte"]
 last_updated: "2026-11"
@@ -230,6 +231,7 @@ def default_classifier(action: Action) -> Risk:
 - [Tool Output Firewall](../security-and-trust/tool-output-firewall.md): after untrusted content enters the context, raise the approval level.
 - [Model Card](model-card.md) documents the oversight setup for auditors.
 - [Effort Scaling](../cost-and-efficiency/effort-scaling.md): larger budgets for autonomous work usually mean more actions that need approval.
+- [Oversight Fire Drill](../observability-and-evaluation/oversight-fire-drill.md) measures whether reviewers actually catch what they are shown.
 
 ## Further Reading
 

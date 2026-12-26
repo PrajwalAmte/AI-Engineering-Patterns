@@ -3,7 +3,7 @@ title: Decision Guide
 description: Start from the problem you have today and find the two or three patterns worth reading first.
 ---
 
-Nobody needs all 53 patterns. Find the problem that sounds most like yours below, read the patterns it points to, and run their examples. Each one is a single `pytest` command.
+Nobody needs all 56 patterns. Find the problem that sounds most like yours below, read the patterns it points to, and run their examples. Each one is a single `pytest` command.
 
 ## "Our LLM bill is too high"
 
@@ -17,6 +17,7 @@ Measure before you optimize. Put an [LLM Gateway](../patterns/inference-and-serv
 - **Offline jobs (classification, backfills, eval runs) go through the live API** → [Batch Inference](../patterns/inference-and-serving/batch-inference.md)
 - **Long agent sessions get slower and pricier with every step** → [Context Compaction](../patterns/cost-and-efficiency/context-compaction.md)
 - **You live on free tiers or hard caps, and one 429 takes a feature down** → [Quota-Aware Model Pool](../patterns/inference-and-serving/quota-aware-model-pool.md)
+- **Routing agent steps to a cheaper model made long sessions more expensive** → [Cache-Aware Model Handoff](../patterns/cost-and-efficiency/cache-aware-model-handoff.md)
 
 ## "The provider had a bad day and so did we"
 
@@ -50,6 +51,7 @@ Work through these in order. Each one fixes a different layer.
 - **Why was this request slow, expensive or wrong?** → [Span-Level Tracing](../patterns/observability-and-evaluation/span-level-tracing.md)
 - **Is retrieval quietly getting worse?** → [Embedding Drift Detector](../patterns/observability-and-evaluation/embedding-drift-detector.md)
 - **Is quality going up or down this week?** → [LLM-as-Judge](../patterns/observability-and-evaluation/llm-as-judge.md) on sampled traffic
+- **Would our agent monitoring and reviewers actually catch a bad action?** → [Oversight Fire Drill](../patterns/observability-and-evaluation/oversight-fire-drill.md)
 
 ## "We're building agents"
 
@@ -73,6 +75,7 @@ When agents start doing real work unattended:
 - **One agent's context isn't enough for the task** → [Multi-Agent Orchestration](../patterns/inference-and-serving/multi-agent-orchestration.md) (read its "When NOT to use it" first)
 - **Partial answers from different attempts could be combined** → [Graph of Thoughts](../patterns/graph-patterns/graph-of-thoughts.md)
 - **Scheduled agents open PRs or drafts faster than anyone can review them** → [Review Backpressure](../patterns/loop-engineering/review-backpressure.md)
+- **Agents edit data, and their summary might not mention everything they changed** → [Declared-Change Diff](../patterns/governance/declared-change-diff.md)
 
 ## "Security or compliance is asking questions"
 

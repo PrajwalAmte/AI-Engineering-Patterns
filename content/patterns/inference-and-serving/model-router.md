@@ -8,6 +8,7 @@ related:
   - Semantic Caching
   - Effort Scaling
   - LLM-as-Judge
+  - Cache-Aware Model Handoff
 example: examples/inference_and_serving/model_router.py
 contributors: ["@PrajwalAmte"]
 last_updated: "2026-11"
@@ -177,6 +178,7 @@ class ModelRouter:
 - [Semantic Caching](semantic-caching.md) runs first: a cache hit skips routing entirely.
 - [Effort Scaling](../cost-and-efficiency/effort-scaling.md) is the same idea applied to reasoning budget instead of model choice.
 - [LLM-as-Judge](../observability-and-evaluation/llm-as-judge.md) audits whether cheap-tier answers are actually good enough.
+- [Cache-Aware Model Handoff](../cost-and-efficiency/cache-aware-model-handoff.md) is the version for long agent sessions, where switching models re-bills the cached prefix.
 
 ## Further Reading
 

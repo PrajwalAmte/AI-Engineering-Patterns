@@ -1,15 +1,15 @@
 # AI Engineering Patterns
 
-**53 production patterns for LLM systems. Every one ships with code you can run and tests that pass.**
+**56 production patterns for LLM systems. Every one ships with code you can run and tests that pass.**
 
-Most writing about LLM architecture stops at the diagram. This library doesn't. Each pattern (circuit breakers, semantic caching, guardrails, LLM-as-judge, agent loop termination and 48 more) comes with a small, dependency-free Python reference implementation and a test suite that runs offline in CI. The code on the website is copied from those files automatically, so what you read is what was tested.
+Most writing about LLM architecture stops at the diagram. This library doesn't. Each pattern (circuit breakers, semantic caching, guardrails, LLM-as-judge, agent loop termination and 51 more) comes with a small, dependency-free Python reference implementation and a test suite that runs offline in CI. The code on the website is copied from those files automatically, so what you read is what was tested.
 
 [**Browse the patterns →**](https://prajwalamte.github.io/AI-Engineering-Patterns/) · [Decision guide](https://prajwalamte.github.io/AI-Engineering-Patterns/guides/decision-guide/) · [Pattern graph](https://prajwalamte.github.io/AI-Engineering-Patterns/graph/)
 
 ```bash
 git clone https://github.com/PrajwalAmte/AI-Engineering-Patterns
 cd AI-Engineering-Patterns/examples && pip install pytest && pytest
-# 320 passed: no API keys, no network, no dependencies
+# 351 passed: no API keys, no network, no dependencies
 ```
 
 ## Why another patterns list?
@@ -30,10 +30,10 @@ Each pattern page also says **when not to use it** and **how it fails even when 
 | **Retrieval & Memory** | Hybrid Search · Retrieval Freshness Watermark · Retrieval Quality Gate · Sliding Context Window · Grounding Verifier · Intent-Only Retrieval |
 | **Data** | Data Contract · Semantic Deduplication · Dataset Provenance Manifest |
 | **Reliability** | Circuit Breaker · Request Hedging · Uncertainty-Triggered Retry · Idempotent Tool Calls · Durable LLM Job Queue |
-| **Observability & Evaluation** | Span-Level Tracing · LLM-as-Judge · Embedding Drift Detector · Prompt Mutation Testing · Shadow Model Evaluation · Frozen Evaluation Set · Provider Behavior Probes |
+| **Observability & Evaluation** | Span-Level Tracing · LLM-as-Judge · Embedding Drift Detector · Prompt Mutation Testing · Shadow Model Evaluation · Frozen Evaluation Set · Provider Behavior Probes · Oversight Fire Drill |
 | **Security & Trust** | Input Sanitization · Tool Output Firewall · Guardrails · Closed-Vocabulary Output · Extract–Explain Split · Scoped Agent Credentials |
-| **Cost & Efficiency** | Token Budget · Cascading Context Assembly · Context Compaction · Effort Scaling · Prompt Prefix Caching |
-| **Governance** | Human-in-the-Loop · Prompt Canary Deployment · Model Card · Reversible Auto-Decision · Suggest–Edit–Commit |
+| **Cost & Efficiency** | Token Budget · Cascading Context Assembly · Context Compaction · Effort Scaling · Prompt Prefix Caching · Cache-Aware Model Handoff |
+| **Governance** | Human-in-the-Loop · Prompt Canary Deployment · Model Card · Reversible Auto-Decision · Suggest–Edit–Commit · Declared-Change Diff |
 | **Graph** | GraphRAG · Entity Resolution Graph · Graph of Thoughts |
 | **Loop Engineering** | Loop Termination · No-Progress Detection · Maker–Verifier Split · Reflexion Loop · Semantic Rollback · Execution-Verified Rewrite · Review Backpressure |
 

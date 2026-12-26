@@ -8,6 +8,7 @@ related:
   - Semantic Deduplication
   - Model Card
   - Frozen Evaluation Set
+  - Declared-Change Diff
 example: examples/data_patterns/dataset_provenance_manifest.py
 contributors: ["@PrajwalAmte"]
 last_updated: "2026-12"
@@ -252,6 +253,7 @@ def affected_by(builds: dict[str, Build], source_id: str) -> list[str]:
 - [Semantic Deduplication](semantic-deduplication.md) catches the near-copies that exact hashes miss.
 - [Model Card](../governance/model-card.md) is where the dataset hashes and their sources are published.
 - [Frozen Evaluation Set](../observability-and-evaluation/frozen-evaluation-set.md) uses the same hashing to keep eval and training data apart.
+- [Declared-Change Diff](../governance/declared-change-diff.md) catches an agent's undeclared edits to the data before it is hashed and trained on.
 
 ## Further Reading
 
